@@ -1,0 +1,319 @@
+{
+ "meta": {
+  "easterOffset": "days from Coptic Easter Sunday (0); parent computes Easter by Julian computus",
+  "copticMonth": "1=توت ... 13=النسيء",
+  "christmas": "29 كيهك = 7 يناير في السنين العادية"
+ },
+ "feasts": [
+  {
+   "name": "عيد النيروز (رأس السنة القبطية)",
+   "copticMonth": 1,
+   "copticDay": 1,
+   "rank": "major"
+  },
+  {
+   "name": "عيد الصليب المجيد",
+   "copticMonth": 1,
+   "copticDay": 17,
+   "days": 3,
+   "rank": "major"
+  },
+  {
+   "name": "برمون عيد الميلاد",
+   "copticMonth": 4,
+   "copticDay": 28,
+   "rank": "paramoun",
+   "note": "يوم واحد؛ يومان إن جاء العيد الأحد وثلاثة إن جاء الاثنين"
+  },
+  {
+   "name": "عيد الميلاد المجيد",
+   "copticMonth": 4,
+   "copticDay": 29,
+   "rank": "majorLord"
+  },
+  {
+   "name": "ثاني أيام عيد الميلاد",
+   "copticMonth": 4,
+   "copticDay": 30,
+   "rank": "feast"
+  },
+  {
+   "name": "عيد الختان المجيد",
+   "copticMonth": 5,
+   "copticDay": 6,
+   "rank": "minorLord"
+  },
+  {
+   "name": "برمون عيد الغطاس",
+   "copticMonth": 5,
+   "copticDay": 10,
+   "rank": "paramoun",
+   "note": "بنفس قاعدة برمون الميلاد"
+  },
+  {
+   "name": "عيد الغطاس المجيد",
+   "copticMonth": 5,
+   "copticDay": 11,
+   "rank": "majorLord"
+  },
+  {
+   "name": "ثاني أيام عيد الغطاس",
+   "copticMonth": 5,
+   "copticDay": 12,
+   "rank": "feast"
+  },
+  {
+   "name": "عيد عرس قانا الجليل",
+   "copticMonth": 5,
+   "copticDay": 13,
+   "rank": "minorLord"
+  },
+  {
+   "name": "عيد دخول السيد المسيح الهيكل",
+   "copticMonth": 6,
+   "copticDay": 8,
+   "rank": "minorLord"
+  },
+  {
+   "name": "عيد ظهور الصليب",
+   "copticMonth": 7,
+   "copticDay": 10,
+   "rank": "major"
+  },
+  {
+   "name": "عيد البشارة المجيد",
+   "copticMonth": 7,
+   "copticDay": 29,
+   "rank": "majorLord",
+   "note": "لا يُحتفل به إن جاء في أسبوع الآلام"
+  },
+  {
+   "name": "عيد دخول السيد المسيح أرض مصر",
+   "copticMonth": 9,
+   "copticDay": 24,
+   "rank": "minorLord"
+  },
+  {
+   "name": "عيد الرسل",
+   "copticMonth": 11,
+   "copticDay": 5,
+   "rank": "major"
+  },
+  {
+   "name": "عيد التجلي المجيد",
+   "copticMonth": 12,
+   "copticDay": 13,
+   "rank": "minorLord"
+  },
+  {
+   "name": "عيد السيدة العذراء مريم (إعلان إصعاد جسدها)",
+   "copticMonth": 12,
+   "copticDay": 16,
+   "rank": "major"
+  },
+  {
+   "name": "دخول السيدة العذراء الهيكل",
+   "copticMonth": 4,
+   "copticDay": 3,
+   "rank": "virgin"
+  },
+  {
+   "name": "نياحة السيدة العذراء مريم",
+   "copticMonth": 5,
+   "copticDay": 21,
+   "rank": "virgin"
+  },
+  {
+   "name": "ميلاد السيدة العذراء مريم",
+   "copticMonth": 9,
+   "copticDay": 1,
+   "rank": "virgin"
+  },
+  {
+   "name": "تذكار السيدة العذراء مريم الشهري",
+   "copticDay": 21,
+   "monthly": true,
+   "rank": "commemoration"
+  },
+  {
+   "name": "تذكار الملاك ميخائيل الشهري",
+   "copticDay": 12,
+   "monthly": true,
+   "rank": "commemoration"
+  },
+  {
+   "name": "تذكار البشارة والميلاد والقيامة",
+   "copticDay": 29,
+   "monthly": true,
+   "exceptMonths": [
+    5,
+    6
+   ],
+   "rank": "commemoration"
+  },
+  {
+   "name": "فصح يونان",
+   "easterOffset": -66,
+   "rank": "feast"
+  },
+  {
+   "name": "أحد الرفاع (قبل الصوم الكبير)",
+   "easterOffset": -56,
+   "rank": "sunday"
+  },
+  {
+   "name": "جمعة ختام الصوم",
+   "easterOffset": -9,
+   "rank": "feast"
+  },
+  {
+   "name": "سبت لعازر",
+   "easterOffset": -8,
+   "rank": "feast"
+  },
+  {
+   "name": "أحد الشعانين",
+   "easterOffset": -7,
+   "rank": "majorLord"
+  },
+  {
+   "name": "خميس العهد",
+   "easterOffset": -3,
+   "rank": "minorLord"
+  },
+  {
+   "name": "الجمعة العظيمة",
+   "easterOffset": -2,
+   "rank": "major"
+  },
+  {
+   "name": "سبت الفرح (سبت النور)",
+   "easterOffset": -1,
+   "rank": "major"
+  },
+  {
+   "name": "عيد القيامة المجيد",
+   "easterOffset": 0,
+   "rank": "majorLord"
+  },
+  {
+   "name": "شم النسيم",
+   "easterOffset": 1,
+   "rank": "feast"
+  },
+  {
+   "name": "أحد توما (الأحد الجديد)",
+   "easterOffset": 7,
+   "rank": "minorLord"
+  },
+  {
+   "name": "عيد الصعود المجيد",
+   "easterOffset": 39,
+   "rank": "majorLord"
+  },
+  {
+   "name": "عيد العنصرة المجيد",
+   "easterOffset": 49,
+   "rank": "majorLord"
+  }
+ ],
+ "fasts": [
+  {
+   "name": "صوم الميلاد",
+   "fromCoptic": [
+    3,
+    16
+   ],
+   "toCoptic": [
+    4,
+    28
+   ],
+   "days": 43,
+   "fishAllowed": true,
+   "abstinence": "كل الأيام ماعدا السبت والأحد",
+   "note": "ينتهي ببرمون الميلاد قبل العيد 29 كيهك"
+  },
+  {
+   "name": "برمون الميلاد",
+   "fromCoptic": [
+    4,
+    28
+   ],
+   "toCoptic": [
+    4,
+    28
+   ],
+   "fishAllowed": false,
+   "abstinence": "انقطاعي ماعدا السبت والأحد",
+   "note": "يمتد إلى يومين أو ثلاثة بحسب يوم العيد"
+  },
+  {
+   "name": "برمون الغطاس",
+   "fromCoptic": [
+    5,
+    10
+   ],
+   "toCoptic": [
+    5,
+    10
+   ],
+   "fishAllowed": false,
+   "abstinence": "انقطاعي",
+   "note": "يمتد بنفس قاعدة برمون الميلاد"
+  },
+  {
+   "name": "صوم نينوى (يونان)",
+   "fromEasterOffset": -69,
+   "toEasterOffset": -67,
+   "days": 3,
+   "fishAllowed": false,
+   "abstinence": "انقطاعي كل الأيام",
+   "note": "فصح يونان الخميس -66"
+  },
+  {
+   "name": "الصوم الكبير المقدس",
+   "fromEasterOffset": -55,
+   "toEasterOffset": -1,
+   "days": 55,
+   "fishAllowed": false,
+   "abstinence": "انقطاعي كل الأيام ماعدا السبت والأحد؛ وفي أسبوع الآلام كل الأيام",
+   "note": "يشمل أسبوع الاستعداد وأسبوع الآلام؛ جمعة ختام الصوم -9"
+  },
+  {
+   "name": "صوم الرسل",
+   "fromEasterOffset": 50,
+   "toCoptic": [
+    11,
+    4
+   ],
+   "fishAllowed": true,
+   "abstinence": "كل الأيام ماعدا السبت والأحد",
+   "note": "ينتهي بعيد الرسل 5 أبيب؛ مدته متغيرة بحسب موعد القيامة"
+  },
+  {
+   "name": "صوم السيدة العذراء مريم",
+   "fromCoptic": [
+    12,
+    1
+   ],
+   "toCoptic": [
+    12,
+    15
+   ],
+   "days": 15,
+   "fishAllowed": true,
+   "abstinence": "كل الأيام ماعدا السبت والأحد",
+   "note": "العيد 16 مسرى"
+  },
+  {
+   "name": "صوم الأربعاء والجمعة",
+   "weekly": [
+    3,
+    5
+   ],
+   "fishAllowed": false,
+   "abstinence": "انقطاعي",
+   "note": "لا يُصام في الخمسين المقدسة والأعياد السيدية الكبرى"
+  }
+ ]
+}

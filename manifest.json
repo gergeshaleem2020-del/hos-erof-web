@@ -1,0 +1,40 @@
+{
+  "name": "هوس إيروف",
+  "short_name": "هوس إيروف",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#18050C",
+  "theme_color": "#18050C",
+  "description": "تطبيق الصلاة والقراءة القبطي الأرثوذكسي",
+  "orientation": "any",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "icons/Icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/Icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/Icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/Icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "lang": "ar",
+  "dir": "rtl",
+  "scope": "./"
+}

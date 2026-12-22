@@ -1,0 +1,1378 @@
+{
+ "mapping_version": 1,
+ "numbering_systems": [
+  "LXX",
+  "MT"
+ ],
+ "embedded_psalms_numbering": "MT (Van Dyke), 150 psalms",
+ "liturgical_references_numbering": "LXX (Katameros tables)",
+ "verse_numbering_note": "Superscription/title counted as verse 1 (sometimes verses 1-2 for long titles, e.g. MT Ps 51, 52, 54, 60) in LXX/Hebrew tradition, while embedded Van Dyke prints title unnumbered and body from verse 1; offset is +0/+1/+2 depending on psalm, not uniform. Example: LXX 67:36 = Van Dyke 68:35; Van Dyke 51:1 = LXX 50:3. Per-psalm verification required before remapping verses.",
+ "mappings": [
+  {
+   "lxx_psalm": 1,
+   "mt_psalms": [
+    1
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 1 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 2,
+   "mt_psalms": [
+    2
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 2 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 3,
+   "mt_psalms": [
+    3
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 3 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 4,
+   "mt_psalms": [
+    4
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 4 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 5,
+   "mt_psalms": [
+    5
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 5 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 6,
+   "mt_psalms": [
+    6
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 6 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 7,
+   "mt_psalms": [
+    7
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 7 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 8,
+   "mt_psalms": [
+    8
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 8 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 9,
+   "mt_psalms": [
+    9,
+    10
+   ],
+   "mt_verse_range": "9:1-20 + 10:1-18 (LXX 9:1-21 = MT 9; LXX 9:22-39 = MT 10, title counted in LXX)",
+   "original_liturgical_reference": "Psalm 9 (LXX)",
+   "verification_status": "verified",
+   "note": "Combined: LXX 9 = MT 9 + MT 10."
+  },
+  {
+   "lxx_psalm": 10,
+   "mt_psalms": [
+    11
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 10 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 11,
+   "mt_psalms": [
+    12
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 11 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 12,
+   "mt_psalms": [
+    13
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 12 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 13,
+   "mt_psalms": [
+    14
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 13 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 14,
+   "mt_psalms": [
+    15
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 14 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 15,
+   "mt_psalms": [
+    16
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 15 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 16,
+   "mt_psalms": [
+    17
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 16 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 17,
+   "mt_psalms": [
+    18
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 17 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 18,
+   "mt_psalms": [
+    19
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 18 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 19,
+   "mt_psalms": [
+    20
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 19 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 20,
+   "mt_psalms": [
+    21
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 20 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 21,
+   "mt_psalms": [
+    22
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 21 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 22,
+   "mt_psalms": [
+    23
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 22 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 23,
+   "mt_psalms": [
+    24
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 23 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 24,
+   "mt_psalms": [
+    25
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 24 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 25,
+   "mt_psalms": [
+    26
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 25 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 26,
+   "mt_psalms": [
+    27
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 26 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 27,
+   "mt_psalms": [
+    28
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 27 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 28,
+   "mt_psalms": [
+    29
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 28 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 29,
+   "mt_psalms": [
+    30
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 29 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 30,
+   "mt_psalms": [
+    31
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 30 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 31,
+   "mt_psalms": [
+    32
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 31 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 32,
+   "mt_psalms": [
+    33
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 32 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 33,
+   "mt_psalms": [
+    34
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 33 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 34,
+   "mt_psalms": [
+    35
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 34 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 35,
+   "mt_psalms": [
+    36
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 35 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 36,
+   "mt_psalms": [
+    37
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 36 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 37,
+   "mt_psalms": [
+    38
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 37 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 38,
+   "mt_psalms": [
+    39
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 38 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 39,
+   "mt_psalms": [
+    40
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 39 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 40,
+   "mt_psalms": [
+    41
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 40 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 41,
+   "mt_psalms": [
+    42
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 41 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 42,
+   "mt_psalms": [
+    43
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 42 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 43,
+   "mt_psalms": [
+    44
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 43 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 44,
+   "mt_psalms": [
+    45
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 44 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 45,
+   "mt_psalms": [
+    46
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 45 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 46,
+   "mt_psalms": [
+    47
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 46 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 47,
+   "mt_psalms": [
+    48
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 47 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 48,
+   "mt_psalms": [
+    49
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 48 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 49,
+   "mt_psalms": [
+    50
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 49 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 50,
+   "mt_psalms": [
+    51
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 50 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 51,
+   "mt_psalms": [
+    52
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 51 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 52,
+   "mt_psalms": [
+    53
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 52 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 53,
+   "mt_psalms": [
+    54
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 53 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 54,
+   "mt_psalms": [
+    55
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 54 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 55,
+   "mt_psalms": [
+    56
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 55 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 56,
+   "mt_psalms": [
+    57
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 56 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 57,
+   "mt_psalms": [
+    58
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 57 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 58,
+   "mt_psalms": [
+    59
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 58 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 59,
+   "mt_psalms": [
+    60
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 59 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 60,
+   "mt_psalms": [
+    61
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 60 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 61,
+   "mt_psalms": [
+    62
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 61 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 62,
+   "mt_psalms": [
+    63
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 62 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 63,
+   "mt_psalms": [
+    64
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 63 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 64,
+   "mt_psalms": [
+    65
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 64 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 65,
+   "mt_psalms": [
+    66
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 65 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 66,
+   "mt_psalms": [
+    67
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 66 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 67,
+   "mt_psalms": [
+    68
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 67 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 68,
+   "mt_psalms": [
+    69
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 68 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 69,
+   "mt_psalms": [
+    70
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 69 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 70,
+   "mt_psalms": [
+    71
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 70 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 71,
+   "mt_psalms": [
+    72
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 71 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 72,
+   "mt_psalms": [
+    73
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 72 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 73,
+   "mt_psalms": [
+    74
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 73 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 74,
+   "mt_psalms": [
+    75
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 74 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 75,
+   "mt_psalms": [
+    76
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 75 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 76,
+   "mt_psalms": [
+    77
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 76 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 77,
+   "mt_psalms": [
+    78
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 77 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 78,
+   "mt_psalms": [
+    79
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 78 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 79,
+   "mt_psalms": [
+    80
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 79 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 80,
+   "mt_psalms": [
+    81
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 80 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 81,
+   "mt_psalms": [
+    82
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 81 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 82,
+   "mt_psalms": [
+    83
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 82 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 83,
+   "mt_psalms": [
+    84
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 83 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 84,
+   "mt_psalms": [
+    85
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 84 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 85,
+   "mt_psalms": [
+    86
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 85 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 86,
+   "mt_psalms": [
+    87
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 86 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 87,
+   "mt_psalms": [
+    88
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 87 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 88,
+   "mt_psalms": [
+    89
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 88 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 89,
+   "mt_psalms": [
+    90
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 89 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 90,
+   "mt_psalms": [
+    91
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 90 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 91,
+   "mt_psalms": [
+    92
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 91 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 92,
+   "mt_psalms": [
+    93
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 92 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 93,
+   "mt_psalms": [
+    94
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 93 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 94,
+   "mt_psalms": [
+    95
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 94 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 95,
+   "mt_psalms": [
+    96
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 95 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 96,
+   "mt_psalms": [
+    97
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 96 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 97,
+   "mt_psalms": [
+    98
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 97 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 98,
+   "mt_psalms": [
+    99
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 98 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 99,
+   "mt_psalms": [
+    100
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 99 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 100,
+   "mt_psalms": [
+    101
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 100 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 101,
+   "mt_psalms": [
+    102
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 101 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 102,
+   "mt_psalms": [
+    103
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 102 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 103,
+   "mt_psalms": [
+    104
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 103 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 104,
+   "mt_psalms": [
+    105
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 104 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 105,
+   "mt_psalms": [
+    106
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 105 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 106,
+   "mt_psalms": [
+    107
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 106 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 107,
+   "mt_psalms": [
+    108
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 107 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 108,
+   "mt_psalms": [
+    109
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 108 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 109,
+   "mt_psalms": [
+    110
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 109 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 110,
+   "mt_psalms": [
+    111
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 110 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 111,
+   "mt_psalms": [
+    112
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 111 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 112,
+   "mt_psalms": [
+    113
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 112 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 113,
+   "mt_psalms": [
+    114,
+    115
+   ],
+   "mt_verse_range": "114:1-8 + 115:1-18 (LXX 113:1-8 = MT 114; LXX 113:9-26 = MT 115)",
+   "original_liturgical_reference": "Psalm 113 (LXX)",
+   "verification_status": "verified",
+   "note": "Combined: LXX 113 = MT 114 + MT 115."
+  },
+  {
+   "lxx_psalm": 114,
+   "mt_psalms": [
+    116
+   ],
+   "mt_verse_range": "116:1-9",
+   "original_liturgical_reference": "Psalm 114 (LXX)",
+   "verification_status": "verified",
+   "note": "Split: first part of MT 116."
+  },
+  {
+   "lxx_psalm": 115,
+   "mt_psalms": [
+    116
+   ],
+   "mt_verse_range": "116:10-19",
+   "original_liturgical_reference": "Psalm 115 (LXX)",
+   "verification_status": "verified",
+   "note": "Split: second part of MT 116."
+  },
+  {
+   "lxx_psalm": 116,
+   "mt_psalms": [
+    117
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 116 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 117,
+   "mt_psalms": [
+    118
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 117 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 118,
+   "mt_psalms": [
+    119
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 118 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 119,
+   "mt_psalms": [
+    120
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 119 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 120,
+   "mt_psalms": [
+    121
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 120 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 121,
+   "mt_psalms": [
+    122
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 121 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 122,
+   "mt_psalms": [
+    123
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 122 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 123,
+   "mt_psalms": [
+    124
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 123 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 124,
+   "mt_psalms": [
+    125
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 124 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 125,
+   "mt_psalms": [
+    126
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 125 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 126,
+   "mt_psalms": [
+    127
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 126 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 127,
+   "mt_psalms": [
+    128
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 127 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 128,
+   "mt_psalms": [
+    129
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 128 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 129,
+   "mt_psalms": [
+    130
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 129 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 130,
+   "mt_psalms": [
+    131
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 130 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 131,
+   "mt_psalms": [
+    132
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 131 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 132,
+   "mt_psalms": [
+    133
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 132 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 133,
+   "mt_psalms": [
+    134
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 133 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 134,
+   "mt_psalms": [
+    135
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 134 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 135,
+   "mt_psalms": [
+    136
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 135 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 136,
+   "mt_psalms": [
+    137
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 136 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 137,
+   "mt_psalms": [
+    138
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 137 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 138,
+   "mt_psalms": [
+    139
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 138 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 139,
+   "mt_psalms": [
+    140
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 139 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 140,
+   "mt_psalms": [
+    141
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 140 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 141,
+   "mt_psalms": [
+    142
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 141 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 142,
+   "mt_psalms": [
+    143
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 142 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 143,
+   "mt_psalms": [
+    144
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 143 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 144,
+   "mt_psalms": [
+    145
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 144 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 145,
+   "mt_psalms": [
+    146
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 145 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 146,
+   "mt_psalms": [
+    147
+   ],
+   "mt_verse_range": "147:1-11",
+   "original_liturgical_reference": "Psalm 146 (LXX)",
+   "verification_status": "verified",
+   "note": "Split: first part of MT 147."
+  },
+  {
+   "lxx_psalm": 147,
+   "mt_psalms": [
+    147
+   ],
+   "mt_verse_range": "147:12-20",
+   "original_liturgical_reference": "Psalm 147 (LXX)",
+   "verification_status": "verified",
+   "note": "Split: second part of MT 147."
+  },
+  {
+   "lxx_psalm": 148,
+   "mt_psalms": [
+    148
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 148 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 149,
+   "mt_psalms": [
+    149
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 149 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 150,
+   "mt_psalms": [
+    150
+   ],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 150 (LXX)",
+   "verification_status": "verified"
+  },
+  {
+   "lxx_psalm": 151,
+   "mt_psalms": [],
+   "mt_verse_range": null,
+   "original_liturgical_reference": "Psalm 151 (LXX)",
+   "verification_status": "requires_human_review",
+   "note": "Psalm 151 exists in LXX/Coptic tradition (7 verses in Greek form; heading counting varies by edition); not in embedded 150-psalm Van Dyke Psalms. Text not added."
+  }
+ ]
+}

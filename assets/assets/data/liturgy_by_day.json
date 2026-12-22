@@ -1,0 +1,2359 @@
+{
+ "meta": {
+  "name": "جدول ربط أيام السنة القبطية بالقداس الإلهي",
+  "app": "تطبيق الطقوس القبطي",
+  "version": "1.0",
+  "builtAt": "2026-12-21",
+  "status": "مُدخَل كملف بيانات في التطبيق: assets/data/liturgy_by_day.json. Q1 وQ2 محسومين بقرار جرجس ٢٠٢٦-١٢-٢١ على تصنيف موقع copticorthodox.church.",
+  "counts": {
+   "templates": 164,
+   "liturgies": 3,
+   "periods": 42,
+   "entries": 80
+  },
+  "rules": [
+   "قراءة بالعين، بدون OCR وبدون استخراج آلي",
+   "لا تعديل في ملفات التطبيق",
+   "مصادر مصرية أرثوذكسية فقط (وcoptcatholic مصدر ثانوي للتقوية فقط)",
+   "كل مدخل مسند إلى مصدر مرقّم؛ والمطبوعات غير المقروءة موسومة verified=false",
+   "الغطاء الزمني للقوالب مأخوذ من auditScope ومن اسم القالب، لأن كود Flutter غير مرفق"
+  ],
+  "legend": {
+   "certainty": {
+    "مؤكد": "أكثر من مصدر أو نص صريح",
+    "مسند": "مصدر مطبوع واحد صريح",
+    "خلافي": "المصادر تختلف — الافتراضي مطبّق والبديل مذكور",
+    "قرار مفتوح": "محتاج قرار المستخدم قبل التثبيت",
+    "غير محقق": "مفيش مصدر — الافتراضي اجتهاد"
+   }
+  }
+ },
+ "liturgies": {
+  "basil": {
+   "ar": "القداس الباسيلي",
+   "template": "liturgy-basil-priest-prayers",
+   "stepsWithText": 88,
+   "rule": "الأساس: كل يوم مالوش سبب صريح لغير كده"
+  },
+  "gregory": {
+   "ar": "القداس الغريغوري",
+   "template": "liturgy-gregory",
+   "stepsWithText": 81,
+   "rule": "الأعياد السيدية الكبرى + سبت الفرح (الأنبا يؤانس)"
+  },
+  "cyril": {
+   "ar": "القداس الكيرلسي (المرقسي)",
+   "template": "liturgy-cyril",
+   "stepsWithText": 79,
+   "rule": "الصوم الكبير المقدس (الأنبا يؤانس)"
+  },
+  "none": {
+   "ar": "لا قداس",
+   "template": null,
+   "stepsWithText": 0,
+   "rule": "اثنين/ثلاثاء/أربعاء البصخة + الجمعة العظيمة"
+  }
+ },
+ "decisions": [
+  {
+   "id": "Q1",
+   "question": "هل الغريغوري في كل الأعياد السيدية الكبرى (البشارة، الشعانين، الصعود) زي الأنبا يؤانس، ولا الخمسة اللي ذكرتها بس؟",
+   "default": "الخمسة + سبت الفرح",
+   "options": [
+    "الخمسة فقط (ميلاد، غطاس، قيامة، عنصرة، تجلي)",
+    "كل الكبرى السبعة (تضاف البشارة والشعانين والصعود)"
+   ],
+   "why": "الأنبا يؤانس يوجب الغريغوري في الأعياد السيدية الكبيرة، وrite.json وموقع الكنيسة يعدّون السبعة كبرى",
+   "status": "محسوم",
+   "resolution": "محسوم بقرار جرجس ٢٠٢٦-١٢-٢١: الغريغوري في كل الأعياد السيدية الكبرى السبعة، فتضاف البشارة وأحد الشعانين للخمسة اللي كانوا في الافتراضي. المرجع: تصنيف موقع copticorthodox.church (البشارة، الميلاد، الغطاس، الشعانين، القيامة، الصعود، العنصرة)."
+  },
+  {
+   "id": "Q2",
+   "question": "التجلي: غريغوري ولا باسيلي؟",
+   "default": "غريغوري",
+   "options": [
+    "غريغوري (طلبك)",
+    "باسيلي (لأنه عيد سيدي صغير في rite.json والأنبا تكلا)"
+   ],
+   "why": "rite.json يصنّفه minorLord، والأنبا يؤانس يوجب الغريغوري في الكبيرة بس",
+   "status": "محسوم",
+   "resolution": "محسوم بقرار جرجس ٢٠٢٦-١٢-٢١: التجلي باسيلي، تبعًا لتصنيف موقع copticorthodox.church اللي بيعدّه من الأعياد السيدية الصغرى."
+  },
+  {
+   "id": "Q3",
+   "question": "الكيرلسي طوال الصوم الكبير — يشمل السبوت والآحاد وجمعة ختام الصوم؟",
+   "default": "نعم كل أيام الصوم",
+   "options": [
+    "كل أيام الصوم ٥٥ يومًا",
+    "أيام الأسبوع فقط والباقي باسيلي"
+   ],
+   "why": "الأنبا يؤانس مطلق: «طوال الصوم الكبير المقدس»",
+   "status": "محسوم",
+   "resolution": "الكيرلسي في كل أيام الصوم الكبير. مرجعان منشوران مستقلان: الأنبا يؤانس «وطقس كنيستنا أن يصلى بهذا القداس طوال الصوم الكبير المقدس»، والأنبا بنيامين «القداس الكيرلسي ... يصلي في الأصوام».",
+   "references": [
+    {
+     "id": "S7",
+     "title": "الأنبا يؤانس أسقف الغربية، «العبادة في كنيستنا»، فصل «القداس الغريغوري والقداس الكيرلسي»",
+     "url": "https://coptic-treasures.com/chapter/006-al3badh-fy-knystna-alanba-yu2ans-alghrbyh-006/",
+     "quotes": [
+      "وطقس كنيستنا أن يصلى بهذا القداس طوال الصوم الكبير المقدس.",
+      "يتحتم الصلاة به فى الأعياد السيدية الكبيرة، وفى قداس سبت الفرح ... وتستمر الكنيسة فى استخدام هذه الليتورجية طوال الخماسين المقدسة"
+     ]
+    },
+    {
+     "id": "S8b",
+     "title": "الأنبا بنيامين، «القداس الإلهي في اللاهوت الطقسي القبطي»، على موقع الأنبا تكلا",
+     "url": "https://st-takla.org/Coptic-Faith-Creed-Dogma/Coptic-Rite-n-Ritual-Taks-Al-Kanisa/03-Holy-Coptic-Liturgy-Rites__B-Beniamen/Coptic-Orthodox-Masses-Rituals_001-What-is-Holy-Mass.html",
+     "quotes": [
+      "القداس الباسيلي ... يصلي في الأيام العادية.",
+      "القداس الغريغوري ... يصلي في الاحتفالية أي في الأعياد السيدية الكبرى.",
+      "القداس الكيرلسي ... يصلي في الأصوام."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q4",
+   "question": "الغريغوري في الخماسين: كل الخمسين ولا الأعياد بس؟",
+   "default": "القيامة والصعود والعنصرة فقط",
+   "options": [
+    "كل الخماسين (نص الأنبا يؤانس)",
+    "الأعياد الثلاثة فقط (الممارسة الشائعة)"
+   ],
+   "why": "فرق ٤٧ يوم في السنة",
+   "status": "محسوم",
+   "conflict": "تعارض مباشر: الأنبا يؤانس يقول إن الغريغوري يستمر «طوال الخماسين المقدسة»، والأنبا بنيامين يقول الغريغوري في الأعياد السيدية الكبرى والباسيلي في الأيام العادية. الخلاف على ٤٧ يوم في الخماسين. مسيبناه على الافتراضي (باسيلي ما عدا القيامة والصعود والعنصرة) لحد ما يتحسم.",
+   "references": [
+    {
+     "id": "S7",
+     "title": "الأنبا يؤانس أسقف الغربية، «العبادة في كنيستنا»، فصل «القداس الغريغوري والقداس الكيرلسي»",
+     "url": "https://coptic-treasures.com/chapter/006-al3badh-fy-knystna-alanba-yu2ans-alghrbyh-006/",
+     "quotes": [
+      "وطقس كنيستنا أن يصلى بهذا القداس طوال الصوم الكبير المقدس.",
+      "يتحتم الصلاة به فى الأعياد السيدية الكبيرة، وفى قداس سبت الفرح ... وتستمر الكنيسة فى استخدام هذه الليتورجية طوال الخماسين المقدسة"
+     ]
+    },
+    {
+     "id": "S8b",
+     "title": "الأنبا بنيامين، «القداس الإلهي في اللاهوت الطقسي القبطي»، على موقع الأنبا تكلا",
+     "url": "https://st-takla.org/Coptic-Faith-Creed-Dogma/Coptic-Rite-n-Ritual-Taks-Al-Kanisa/03-Holy-Coptic-Liturgy-Rites__B-Beniamen/Coptic-Orthodox-Masses-Rituals_001-What-is-Holy-Mass.html",
+     "quotes": [
+      "القداس الباسيلي ... يصلي في الأيام العادية.",
+      "القداس الغريغوري ... يصلي في الاحتفالية أي في الأعياد السيدية الكبرى.",
+      "القداس الكيرلسي ... يصلي في الأصوام."
+     ]
+    }
+   ],
+   "resolution": "محسوم بقرار جرجس ٢٠٢٦-١٢-٢١ (app chat 16:29 «زي ما قلت»): باسيلي في أيام الخماسين، والغريغوري في الأعياد السيدية بس."
+  },
+  {
+   "id": "Q5",
+   "question": "هل الكيرلسي يُقال في شهر كيهك؟",
+   "default": "لا — باسيلي بنغمة كيهكي",
+   "options": [
+    "باسيلي",
+    "كيرلسي"
+   ],
+   "why": "مفيش مصدر لقيته يخصص الكيرلسي لكيهك",
+   "status": "محسوم",
+   "references": [
+    {
+     "id": "S8b",
+     "title": "الأنبا بنيامين، «القداس الإلهي في اللاهوت الطقسي القبطي»، على موقع الأنبا تكلا",
+     "url": "https://st-takla.org/Coptic-Faith-Creed-Dogma/Coptic-Rite-n-Ritual-Taks-Al-Kanisa/03-Holy-Coptic-Liturgy-Rites__B-Beniamen/Coptic-Orthodox-Masses-Rituals_001-What-is-Holy-Mass.html",
+     "quotes": [
+      "القداس الباسيلي ... يصلي في الأيام العادية.",
+      "القداس الغريغوري ... يصلي في الاحتفالية أي في الأعياد السيدية الكبرى.",
+      "القداس الكيرلسي ... يصلي في الأصوام."
+     ]
+    }
+   ],
+   "note": "مفيش مصدر منشور لقيتُه يخصص الكيرلسي لكيهك. الباسيلي جاي من القاعدة العامة (الأنبا بنيامين: الباسيلي في الأيام العادية)، ومفيش مصدر بيخالفها.",
+   "resolution": "محسوم بقرار جرجس ٢٠٢٦-١٢-٢١ (16:29 «زي ما قلت»): كيهك باسيلي، مفيش كيرلسي."
+  },
+  {
+   "id": "Q6",
+   "question": "سبت الفرح: غريغوري؟",
+   "default": "غريغوري",
+   "options": [
+    "غريغوري (الأنبا يؤانس صريحًا)",
+    "باسيلي"
+   ],
+   "why": "مصدر مطبوع واحد صريح، ويحتاج تأكيد من الخولاجي",
+   "status": "محسوم",
+   "references": [
+    {
+     "id": "S7",
+     "title": "الأنبا يؤانس أسقف الغربية، «العبادة في كنيستنا»، فصل «القداس الغريغوري والقداس الكيرلسي»",
+     "url": "https://coptic-treasures.com/chapter/006-al3badh-fy-knystna-alanba-yu2ans-alghrbyh-006/",
+     "quotes": [
+      "وطقس كنيستنا أن يصلى بهذا القداس طوال الصوم الكبير المقدس.",
+      "يتحتم الصلاة به فى الأعياد السيدية الكبيرة، وفى قداس سبت الفرح ... وتستمر الكنيسة فى استخدام هذه الليتورجية طوال الخماسين المقدسة"
+     ]
+    }
+   ],
+   "note": "مصدر منشور واحد بس (الأنبا يؤانس) بيقول سبت الفرح غريغوري، والأنبا بنيامين بيقول الغريغوري في الأعياد السيدية الكبرى وسبت الفرح مش عيد سيدي. فمسيبناه على الافتراضي ومحتاج تأكيد من طبعة الخولاجي قبل ما يتحسم.",
+   "resolution": "محسوم بقرار جرجس ٢٠٢٦-١٢-٢١ (16:29 «زي ما قلت»): سبت الفرح غريغوري."
+  },
+  {
+   "id": "Q7",
+   "question": "إعداد «القداس المعتاد في كنيستك» يغلب القاعدة؟",
+   "default": "يتضاف كإعداد اختياري",
+   "options": [
+    "يتضاف",
+    "لأ"
+   ],
+   "why": "يحل خلاف Q1/Q2/Q4 بدون إجبار كنيسة على غير عادتها",
+   "status": "مفتوح"
+  }
+ ],
+ "sources": [
+  {
+   "id": "S1",
+   "title": "data/rite.json — ٤٢ فترة وprayerOrder",
+   "type": "ملف تطبيق",
+   "verified": true,
+   "url": null
+  },
+  {
+   "id": "S2",
+   "title": "data/calendar.json — الأعياد والأصوام",
+   "type": "ملف تطبيق",
+   "verified": true,
+   "url": null
+  },
+  {
+   "id": "S3",
+   "title": "data/liturgy_binding.json — A1/A2",
+   "type": "ملف تطبيق",
+   "verified": true,
+   "url": null
+  },
+  {
+   "id": "S4",
+   "title": "طقس الكنيسة — السنة الطقسية في الكنيسة القبطية الأرثوذكسية",
+   "type": "موقع كنسي مصري",
+   "verified": true,
+   "url": "https://copticorthodox.church/%d8%a7%d9%84%d9%83%d9%86%d9%8a%d8%b3%d8%a9-%d8%a7%d9%84%d9%82%d8%a8%d8%b7%d9%8a%d8%a9/coptic-rites/"
+  },
+  {
+   "id": "S5",
+   "title": "ملخص نظم طقوس وألحان صلوات الكنيسة القبطية على مدار العام — الأنبا تكلا",
+   "type": "مرجع مصري",
+   "verified": true,
+   "url": "https://st-takla.org/Coptic-Faith-Creed-Dogma/Coptic-Rite-n-Ritual-Taks-Al-Kanisa/Orthodox-Rites-n-Rituals-001-Tokoos-Summery.html"
+  },
+  {
+   "id": "S6",
+   "title": "ملاحظات على طقوس الصلوات — الأنبا تكلا",
+   "type": "مرجع مصري",
+   "verified": true,
+   "url": "https://st-takla.org/Coptic-Faith-Creed-Dogma/Coptic-Rite-n-Ritual-Taks-Al-Kanisa/Orthodox-Rites-n-Rituals-027-Prayers-Rituals.html"
+  },
+  {
+   "id": "S7",
+   "title": "الأنبا يؤانس أسقف الغربية — العبادة في كنيستنا — فصل القداس الغريغوري والكيرلسي",
+   "type": "كتاب مطبوع مصري",
+   "verified": true,
+   "url": "https://coptic-treasures.com/chapter/006-al3badh-fy-knystna-alanba-yu2ans-alghrbyh-006/"
+  },
+  {
+   "id": "S8",
+   "title": "الأنبا بنيامين أسقف المنوفية — مقدمات محاضرات في اللاهوت الطقسي القبطي — عدم إقامة قداس في ٣ أيام",
+   "type": "كتاب مطبوع مصري",
+   "verified": true,
+   "url": "https://st-takla.org/Coptic-Faith-Creed-Dogma/Coptic-Rite-n-Ritual-Taks-Al-Kanisa/01-Introduction-to-Coptic-Ritual-Theology__Bishop-Beniamin/Coptic-Orthodox-Rites-Intro-059-No-Masses-Holy-Week.html"
+  },
+  {
+   "id": "S9",
+   "title": "البابا شنودة الثالث — أسبوع الآلام",
+   "type": "كتاب مطبوع مصري",
+   "verified": true,
+   "url": "https://st-takla.org/Feastes-&-Special-Events/Great-Lent-Baskha/Coptic-El-Soom-Al-Kabir-04-The-Holy-Week_.html"
+  },
+  {
+   "id": "S10",
+   "title": "طقس أسبوع الآلام — الأنبا تكلا / كنيسة مارمرقس",
+   "type": "مرجع مصري",
+   "verified": true,
+   "url": "https://st-takla.org/feasts/lent/holy-week.html"
+  },
+  {
+   "id": "S11",
+   "title": "فهارس الخولاجي (الباسيلي/الغريغوري/الكيرلسي) — الأنبا تكلا",
+   "type": "نص الخولاجي",
+   "verified": true,
+   "url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/Arab-Copts-Mass-Book-003-index-Al-Koddas-Al-Ghreghory.html"
+  },
+  {
+   "id": "S12",
+   "title": "قداسات الكنيسة القبطية — coptcatholic.net (مصدر ثانوي)",
+   "type": "مصدر ثانوي",
+   "verified": true,
+   "url": "http://coptcatholic.net/1326/"
+  },
+  {
+   "id": "S13",
+   "title": "الخولاجي المقدس — طبعة دير الأنبا مقار (المحرق) ط٤/ط٥",
+   "type": "مطبوع",
+   "verified": false,
+   "url": null,
+   "note": "لسه مش متحقق — يحتاج مراجعة صفحة بصفحة"
+  },
+  {
+   "id": "S14",
+   "title": "الخولاجي — طبعة المحبة",
+   "type": "مطبوع",
+   "verified": false,
+   "url": null,
+   "note": "لسه مش متحقق"
+  },
+  {
+   "id": "S15",
+   "title": "الإبصلمودية المقدسة (المحبة/المحرق)",
+   "type": "مطبوع",
+   "verified": false,
+   "url": null,
+   "note": "لسه مش متحقق"
+  },
+  {
+   "id": "S16",
+   "title": "دلال أسبوع الآلام / كتاب طقس البصخة المقدسة",
+   "type": "مطبوع",
+   "verified": false,
+   "url": null,
+   "note": "لسه مش متحقق"
+  },
+  {
+   "id": "S17",
+   "title": "كتب اللقان (الغطاس/الرسل/خميس العهد)",
+   "type": "مطبوع",
+   "verified": false,
+   "url": null,
+   "note": "لسه مش متحقق"
+  },
+  {
+   "id": "S18",
+   "title": "الأعياد السيدية الصغرى (٧) طقس عيد التجلي — الأنبا تكلا",
+   "type": "مرجع مصري",
+   "verified": false,
+   "url": "https://st-takla.org/Coptic-Faith-Creed-Dogma/Coptic-Rite-n-Ritual-Taks-Al-Kanisa/08-Coptic-Feasts-Mastery__Fr-Isiah/Taks-Al-Eid-Al-Saiedy-Al-Kebty_024-Eid-El-Tagaly-Transfiguration-Feast.html",
+   "note": "العنوان والتصنيف فقط"
+  }
+ ],
+ "precedence": [
+  {
+   "rank": 1,
+   "rule": "يوم بلا قداس (بصخة اثنين/ثلاثاء/أربعاء + الجمعة العظيمة) يغلب أي عيد، ما عدا خميس العهد وسبت الفرح"
+  },
+  {
+   "rank": 2,
+   "rule": "عيد سيدي (كبير أو صغير) يغلب الفترة السنوية"
+  },
+  {
+   "rank": 3,
+   "rule": "عيد البشارة يُلغى إذا وقع من جمعة ختام الصوم إلى ثاني يوم القيامة"
+  },
+  {
+   "rank": 4,
+   "rule": "دخول الهيكل ٨ أمشير فرايحي حتى لو وقع في نينوى أو الصوم الكبير"
+  },
+  {
+   "rank": 5,
+   "rule": "تذكار ٢٩ لا يُعيَّد في طوبة وأمشير"
+  },
+  {
+   "rank": 6,
+   "rule": "الفترة تحدد النغمة والقالب لو مفيش عيد"
+  },
+  {
+   "rank": 7,
+   "rule": "إعداد «قداس كنيستك» يغلب كل ما سبق لو مفعّل"
+  }
+ ],
+ "coverage": {
+  "templates": 164,
+  "families": {
+   "named_legacy": 33,
+   "range": 18,
+   "winter": 32,
+   "spring": 37,
+   "summer": 44
+  },
+  "slots": {
+   "pauline": 161,
+   "catholic": 161,
+   "acts": 161,
+   "liturgy_psalm": 161,
+   "liturgy_gospel": 161,
+   "fraction": 158,
+   "aspasmos": 146,
+   "psalm_response": 142,
+   "heteniat": 137,
+   "synaxar": 129,
+   "distribution_hymns": 128,
+   "closing_canon": 128,
+   "anaphora": 100,
+   "acts_response": 94,
+   "gospel_response": 81,
+   "seasonal_litanies": 69
+  },
+  "gaps": [
+   {
+    "id": "G1",
+    "what": "مفيش مُحدِّد قداس لليوم",
+    "size": "٣٦٥ يوم"
+   },
+   {
+    "id": "G2",
+    "what": "خانة الأنافورا لا تُدرج نصوص الغريغوري/الكيرلسي",
+    "size": "١٠٠ قالب"
+   },
+   {
+    "id": "G3",
+    "what": "قالب القيامة يفرض الباسيلي",
+    "size": "١ قالب"
+   },
+   {
+    "id": "G4",
+    "what": "مفيش حالة «لا قداس»",
+    "size": "٤ أيام"
+   },
+   {
+    "id": "G5",
+    "what": "ناقص ٤ قوالب أسبوع الآلام (الشعانين، خميس العهد، الجمعة العظيمة، سبت الفرح)",
+    "size": "٤ قوالب"
+   },
+   {
+    "id": "G6",
+    "what": "مفيش نصوص اللقانات الثلاثة",
+    "size": "٣ نصوص"
+   },
+   {
+    "id": "G7",
+    "what": "القراءات بلا نص (قطمارس)",
+    "size": "٨٠٥ خانة"
+   },
+   {
+    "id": "G8",
+    "what": "القسمة بلا قاعدة اختيار من ٤٧",
+    "size": "١٥٨ خانة"
+   },
+   {
+    "id": "G9",
+    "what": "السنكسار بلا نص + قاعدة عدم القراءة غير منفّذة",
+    "size": "١٢٩ خانة"
+   },
+   {
+    "id": "G10",
+    "what": "تكرار القوالب",
+    "size": "٤٧ قالب مكرر"
+   },
+   {
+    "id": "G11",
+    "what": "أيام الميلاد ناقصة الخميس",
+    "size": "١ يوم"
+   },
+   {
+    "id": "G12",
+    "what": "range تستخدم weekday عام",
+    "size": "١٦ قالب"
+   },
+   {
+    "id": "G13",
+    "what": "البرامون بلا قاعدة ١/٢/٣ أيام",
+    "size": "٢–٣ أيام"
+   },
+   {
+    "id": "G14",
+    "what": "عائلة spring بلا قالب سنوي",
+    "size": "~١٢٠ يوم"
+   },
+   {
+    "id": "G15",
+    "what": "١–١٦ توت بلا قالب أيام",
+    "size": "١٥ يوم"
+   },
+   {
+    "id": "G16",
+    "what": "الاستثناءات غير منفّذة",
+    "size": "٤ قواعد"
+   }
+  ]
+ },
+ "entries": [
+  {
+   "id": "P01",
+   "scope": "period",
+   "ritePeriodId": 1,
+   "name": "عيد النيروز ١–١٦ توت",
+   "match": {
+    "type": "coptic_range",
+    "from": [
+     1,
+     1
+    ],
+    "to": [
+     1,
+     16
+    ]
+   },
+   "liturgy": "basil",
+   "liturgyAlt": null,
+   "certainty": "مؤكد",
+   "decision": null,
+   "template": "liturgy-tout-nayrouz",
+   "tone": "فرايحي",
+   "differences": "الثالثة والسادسة؛ فاي بي بي وطاي شوري؛ ألحان النيروز؛ لا صوم انقطاعي",
+   "sources": [
+    "S1",
+    "S4",
+    "S5"
+   ],
+   "gaps": [
+    "G15"
+   ]
+  },
+  {
+   "id": "P02",
+   "scope": "period",
+   "ritePeriodId": 2,
+   "name": "عيد الصليب ١٧–١٩ توت",
+   "match": {
+    "type": "coptic_range",
+    "from": [
+     1,
+     17
+    ],
+    "to": [
+     1,
+     19
+    ]
+   },
+   "liturgy": "basil",
+   "liturgyAlt": null,
+   "certainty": "مؤكد",
+   "decision": null,
+   "template": "liturgy-tout-cross",
+   "tone": "شعانيني وفرايحي",
+   "differences": "دورة ١٢ إنجيل في باكر يوم ١٧ فقط؛ الثالثة والسادسة",
+   "sources": [
+    "S1",
+    "S4",
+    "S5"
+   ],
+   "gaps": []
+  },
+  {
+   "id": "P03",
+   "scope": "period",
+   "ritePeriodId": 3,
+   "name": "٢٠ توت – ١٥ هاتور (سنوي)",
+   "match": {
+    "type": "coptic_range",
+    "from": [
+     1,
+     20
+    ],
+    "to": [
+     3,
+     15
+    ]
+   },
+   "liturgy": "basil",
+   "liturgyAlt": null,
+   "certainty": "مؤكد",
+   "decision": null,
+   "template": null,
+   "tone": "سنوي",
+   "differences": "الثالثة والسادسة؛ الأربعاء والجمعة للتاسعة و«جي إفميفي»",
+   "sources": [
+    "S1",
+    "S4"
+   ],
+   "gaps": [
+    "G12"
+   ],
+   "templateByWeekday": {
+    "sunday": "liturgy-range-annual-sunday-*",
+    "weekday": "liturgy-range-annual-weekday-*"
+   }
+  },
+  {
+   "id": "P04",
+   "scope": "period",
+   "ritePeriodId": 4,
+   "name": "صوم الميلاد ١٦–٣٠ هاتور",
+   "match": {
+    "type": "coptic_range",
+    "from": [
+     3,
+     16
+    ],
+    "to": [
+     3,
+     30
+    ]
+   },
+   "liturgy": "basil",
+   "liturgyAlt": null,
+   "certainty": "مؤكد",
+   "decision": null,
+   "template": null,
+   "tone": "سنوي",
+   "differences": "الثالثة والسادسة والتاسعة؛ «جي إفميفي» ماعدا السبت والأحد؛ قسمة صوم الميلاد",
+   "sources": [
+    "S1",
+    "S4"
+   ],
+   "gaps": [],
+   "templateByWeekday": {
+    "monday": "liturgy-winter-annual-base-0-monday-advent-fast",
+    "tuesday": "liturgy-winter-annual-base-0-tuesday-advent-fast",
+    "wednesday": "liturgy-winter-annual-base-0-wednesday-advent-fast",
+    "thursday": "liturgy-winter-annual-base-0-thursday-advent-fast",
+    "friday": "liturgy-winter-annual-base-0-friday-advent-fast",
+    "saturday": "liturgy-winter-annual-base-0-saturday-advent-normal",
+    "sunday": "liturgy-winter-annual-base-0-sunday-advent-normal"
+   }
+  },
+  {
+   "id": "P05",
+   "scope": "period",
+   "ritePeriodId": 5,
+   "name": "شهر كيهك ١ كيهك – برمون",
+   "match": {
+    "type": "coptic_range",
+    "from": [
+     4,
+     1
+    ],
+    "to": [
+     4,
+     27
+    ]
+   },
+   "liturgy": "basil",
+   "liturgyAlt": "cyril",
+   "certainty": "خلافي",
+   "decision": "Q5",
+   "template": null,
+   "tone": "كيهكي",
+   "differences": "السواعي للتاسعة؛ «جي إفميفي» ماعدا السبت والأحد؛ تسبحة سبعة وأربعة",
+   "sources": [
+    "S1",
+    "S4",
+    "S5"
+   ],
+   "gaps": [],
+   "templateByWeekday": {
+    "monday": "liturgy-winter-kiahk-base-0-monday-fast",
+    "tuesday": "liturgy-winter-kiahk-base-0-tuesday-fast",
+    "wednesday": "liturgy-winter-kiahk-base-0-wednesday-fast",
+    "thursday": "liturgy-winter-kiahk-base-0-thursday-fast",
+    "friday": "liturgy-winter-kiahk-base-0-friday-fast",
+    "saturday": "liturgy-winter-kiahk-base-0-saturday-normal",
+    "sunday": "liturgy-winter-kiahk-base-1-sunday-normal"
+   }
+  },
+  {
+   "id": "P06",
+   "scope": "period",
+   "ritePeriodId": 6,
+   "name": "برمون الميلاد ٢٨ كيهك",
+   "match": {
+    "type": "coptic_range",
+    "from": [
+     4,
+     28
+    ],
+    "to": [
+     4,
+     28
+    ]
+   },
+   "liturgy": "basil",
+   "liturgyAlt": null,
+   "certainty": "مؤكد",
+   "decision": null,
+   "template": "liturgy-winter-paramon-base-0-wednesday-fast",
+   "tone": "سنوي",
+   "differences": "انقطاعي؛ السواعي للتاسعة والغروب والنوم؛ لحن البرامون؛ ١/٢/٣ أيام حسب يوم العيد",
+   "sources": [
+    "S1",
+    "S2",
+    "S4"
+   ],
+   "gaps": [
+    "G13"
+   ]
+  },
+  {
+   "id": "P07",
+   "scope": "period",
+   "ritePeriodId": 7,
+   "name": "عيد الميلاد ٢٩ كيهك",
+   "match": {
+    "type": "coptic_range",
+    "from": [
+     4,
+     29
+    ],
+    "to": [
+     4,
+     29
+    ]
+   },
+   "liturgy": "gregory",
+   "liturgyAlt": null,
+   "certainty": "مؤكد",
+   "decision": null,
+   "template": "liturgy-feast-nativity",
+   "tone": "فرايحي",
+   "differences": "لا أجبية بعد باكر؛ الحمل بلحن «إبؤرو»؛ فاي بي بي وطاي شوري",
+   "sources": [
+    "S1",
+    "S4",
+    "S7"
+   ],
+   "gaps": []
+  },
+  {
+   "id": "P08",
+   "scope": "period",
+   "ritePeriodId": 8,
+   "name": "أيام الميلاد ٣٠ كيهك – ٥ طوبة",
+   "match": {
+    "type": "coptic_range",
+    "from": [
+     4,
+     30
+    ],
+    "to": [
+     5,
+     5
+    ]
+   },
+   "liturgy": "basil",
+   "liturgyAlt": null,
+   "certainty": "مؤكد",
+   "decision": null,
+   "template": null,
+   "tone": "فرايحي",
+   "differences": "الثالثة والسادسة؛ ألحان الميلاد",
+   "sources": [
+    "S1",
+    "S4"
+   ],
+   "gaps": [
+    "G11"
+   ],
+   "templateByWeekday": {
+    "monday": "liturgy-winter-postnativity-base-0-monday-normal",
+    "tuesday": "liturgy-winter-postnativity-base-0-tuesday-normal",
+    "wednesday": "liturgy-winter-postnativity-base-0-wednesday-normal",
+    "thursday": null,
+    "friday": "liturgy-winter-postnativity-base-0-friday-normal",
+    "saturday": "liturgy-winter-postnativity-base-0-saturday-normal",
+    "sunday": "liturgy-winter-postnativity-base-0-sunday-normal"
+   }
+  },
+  {
+   "id": "P09",
+   "scope": "period",
+   "ritePeriodId": 9,
+   "name": "عيد الختان ٦ طوبة",
+   "match": {
+    "type": "coptic_range",
+    "from": [
+     5,
+     6
+    ],
+    "to": [
+     5,
+     6
+    ]
+   },
+   "liturgy": "basil",
+   "liturgyAlt": null,
+   "certainty": "مؤكد",
+   "decision": null,
+   "template": "liturgy-winter-circumcision-base-0-thursday-normal",
+   "tone": "فرايحي",
+   "differences": "الثالثة والسادسة؛ ألحان الختان",
+   "sources": [
+    "S1",
+    "S4"
+   ],
+   "gaps": []
+  },
+  {
+   "id": "P10",
+   "scope": "period",
+   "ritePeriodId": 10,
+   "name": "٧ طوبة – برمون الغطاس",
+   "match": {
+    "type": "coptic_range",
+    "from": [
+     5,
+     7
+    ],
+    "to": [
+     5,
+     9
+    ]
+   },
+   "liturgy": "basil",
+   "liturgyAlt": null,
+   "certainty": "مؤكد",
+   "decision": null,
+   "template": null,
+   "tone": "سنوي",
+   "differences": "الثالثة والسادسة؛ الأربعاء والجمعة للتاسعة",
+   "sources": [
+    "S1",
+    "S4"
+   ],
+   "gaps": [
+    "G14"
+   ],
+   "templateInherit": false
+  },
+  {
+   "id": "P11",
+   "scope": "period",
+   "ritePeriodId": 11,
+   "name": "برمون الغطاس ١٠ طوبة",
+   "match": {
+    "type": "coptic_range",
+    "from": [
+     5,
+     10
+    ],
+    "to": [
+     5,
+     10
+    ]
+   },
+   "liturgy": "basil",
+   "liturgyAlt": null,
+   "certainty": "مؤكد",
+   "decision": null,
+   "template": "liturgy-paramon-epiphany",
+   "tone": "سنوي",
+   "differences": "انقطاعي؛ السواعي للتاسعة والغروب والنوم؛ لحن البرامون",
+   "sources": [
+    "S1",
+    "S2",
+    "S4"
+   ],
+   "gaps": [
+    "G13"
+   ]
+  },
+  {
+   "id": "P12",
+   "scope": "period",
+   "ritePeriodId": 12,
+   "name": "عيد الغطاس ١١ طوبة",
+   "match": {
+    "type": "coptic_range",
+    "from": [
+     5,
+     11
+    ],
+    "to": [
+     5,
+     11
+    ]
+   },
+   "liturgy": "gregory",
+   "liturgyAlt": null,
+   "certainty": "مؤكد",
+   "decision": null,
+   "template": "liturgy-feast-epiphany",
+   "tone": "فرايحي",
+   "differences": "لقان الغطاس قبل باكر؛ لا أجبية بعد باكر؛ الحمل «إبؤرو»",
+   "sources": [
+    "S1",
+    "S4",
+    "S7"
+   ],
+   "gaps": [
+    "G6"
+   ]
+  },
+  {
+   "id": "P13",
+   "scope": "period",
+   "ritePeriodId": 13,
+   "name": "ثاني الغطاس ١٢ طوبة",
+   "match": {
+    "type": "coptic_range",
+    "from": [
+     5,
+     12
+    ],
+    "to": [
+     5,
+     12
+    ]
+   },
+   "liturgy": "basil",
+   "liturgyAlt": null,
+   "certainty": "مؤكد",
+   "decision": null,
+   "template": "liturgy-spring-epiphany-second-wednesday",
+   "tone": "فرايحي",
+   "differences": "الثالثة والسادسة؛ ألحان الغطاس",
+   "sources": [
+    "S1",
+    "S4"
+   ],
+   "gaps": []
+  },
+  {
+   "id": "P14",
+   "scope": "period",
+   "ritePeriodId": 14,
+   "name": "عرس قانا ١٣ طوبة",
+   "match": {
+    "type": "coptic_range",
+    "from": [
+     5,
+     13
+    ],
+    "to": [
+     5,
+     13
+    ]
+   },
+   "liturgy": "basil",
+   "liturgyAlt": null,
+   "certainty": "مؤكد",
+   "decision": null,
+   "template": "liturgy-feast-cana",
+   "tone": "فرايحي",
+   "differences": "الثالثة والسادسة؛ ألحان قانا",
+   "sources": [
+    "S1",
+    "S4"
+   ],
+   "gaps": []
+  },
+  {
+   "id": "P15",
+   "scope": "period",
+   "ritePeriodId": 15,
+   "name": "١٤ طوبة – صوم نينوى",
+   "match": {
+    "type": "coptic_to_easter",
+    "from": [
+     5,
+     14
+    ],
+    "toEasterOffset": -70
+   },
+   "liturgy": "basil",
+   "liturgyAlt": null,
+   "certainty": "مؤكد",
+   "decision": null,
+   "template": null,
+   "tone": "سنوي",
+   "differences": "الثالثة والسادسة؛ الأربعاء والجمعة للتاسعة",
+   "sources": [
+    "S1",
+    "S4"
+   ],
+   "gaps": [
+    "G14"
+   ],
+   "templateInherit": false,
+   "matchNote": "الفترة من ١٤ طوبة لحد اليوم اللي قبل صوم نينوى. النهاية متحركة مع الفصح (نينوى = −٦٩…−٦٧، فالوقفة عند −٧٠)، لأن بداية نينوى بتتنقل بين ١٧ طوبة و٢٠ أمشير. المدخل الأصلي كان يوم واحد (١٤ طوبة) رغم إن اسمه وفترة ١٥ في rite.json بيقولوا «١٤ طوبة – صوم نينوى»."
+  },
+  {
+   "id": "P16",
+   "scope": "period",
+   "ritePeriodId": 16,
+   "name": "صوم نينوى (٣ أيام)",
+   "match": {
+    "type": "easter_offset_range",
+    "from": -69,
+    "to": -67
+   },
+   "liturgy": "basil",
+   "liturgyAlt": null,
+   "certainty": "مؤكد",
+   "decision": null,
+   "template": "liturgy-fast-nineveh",
+   "tone": "صيامي",
+   "differences": "يونان في النبوات + ميطانيات؛ «إي إي إيخون» و«سوتيس آمين» دمجًا و«نيف سينتي» + ٣ ميطانيات",
+   "sources": [
+    "S1",
+    "S4",
+    "S5"
+   ],
+   "gaps": [],
+   "templateByWeekday": {
+    "monday": "liturgy-spring-nineveh-monday",
+    "tuesday": "liturgy-spring-nineveh-tuesday",
+    "wednesday": "liturgy-spring-nineveh-wednesday"
+   },
+   "matchNote": "صوم نينوى متحرك مع الفصح: فصح يونان خميس −٦٦، فالصوم الاثنين–الأربعاء −٦٩…−٦٧ (نفس مدى ritePeriodForDate). الجدول الأصلي كان يربطه بمدى قبطي ثابت ١٥–١٧ طوبة، وده غلط في ١٧٤٣ لأن الصوم وقع ١٥–١٧ أمشير."
+  },
+  {
+   "id": "P17",
+   "scope": "period",
+   "ritePeriodId": 17,
+   "name": "دخول الهيكل ٨ أمشير",
+   "match": {
+    "type": "coptic_range",
+    "from": [
+     6,
+     8
+    ],
+    "to": [
+     6,
+     8
+    ]
+   },
+   "liturgy": "basil",
+   "liturgyAlt": null,
+   "certainty": "مؤكد",
+   "decision": null,
+   "template": "liturgy-feast-presentation",
+   "tone": "فرايحي",
+   "differences": "فرايحي حتى في نينوى أو الصوم؛ دورة بالصلبان ٣ مرات في الهيكل؛ «تي جاليلي آه»",
+   "sources": [
+    "S1",
+    "S4",
+    "S6"
+   ],
+   "gaps": []
+  },
+  {
+   "id": "P18",
+   "scope": "period",
+   "ritePeriodId": 18,
+   "name": "فصح نينوى – رفاع الصوم",
+   "match": {
+    "type": "easter_offset_range",
+    "from": -65,
+    "to": -56
+   },
+   "liturgy": "basil",
+   "liturgyAlt": null,
+   "certainty": "مؤكد",
+   "decision": null,
+   "template": null,
+   "tone": "سنوي",
+   "differences": "الثالثة والسادسة؛ الأربعاء والجمعة للتاسعة",
+   "sources": [
+    "S1",
+    "S4"
+   ],
+   "gaps": [
+    "G14"
+   ],
+   "templateInherit": false
+  },
+  {
+   "id": "P19",
+   "scope": "period",
+   "ritePeriodId": 19,
+   "name": "الصوم الكبير (٥٥ يومًا)",
+   "match": {
+    "type": "easter_offset_range",
+    "from": -55,
+    "to": -9
+   },
+   "liturgy": "cyril",
+   "liturgyAlt": "basil",
+   "certainty": "مسند",
+   "decision": "Q3",
+   "template": null,
+   "tone": "صيامي",
+   "differences": "نبوات + ميطانيات أيام الأسبوع؛ السواعي للتاسعة والغروب والنوم؛ «إي إي إيخون»",
+   "sources": [
+    "S1",
+    "S4",
+    "S7",
+    "S12"
+   ],
+   "gaps": [],
+   "templateByWeekday": {
+    "monday": "liturgy-spring-lent-weekday-monday",
+    "tuesday": "liturgy-spring-lent-weekday-tuesday",
+    "wednesday": "liturgy-spring-lent-weekday-wednesday",
+    "thursday": "liturgy-spring-lent-weekday-thursday",
+    "friday": "liturgy-spring-lent-weekday-friday",
+    "saturday": "liturgy-spring-lent-weekend-saturday",
+    "sunday": "liturgy-spring-lent-weekend-sunday"
+   }
+  },
+  {
+   "id": "P20",
+   "scope": "period",
+   "ritePeriodId": 20,
+   "name": "عيد الصليب ١٠ برمهات",
+   "match": {
+    "type": "coptic_range",
+    "from": [
+     7,
+     10
+    ],
+    "to": [
+     7,
+     10
+    ]
+   },
+   "liturgy": "basil",
+   "liturgyAlt": null,
+   "certainty": "مؤكد",
+   "decision": null,
+   "template": "liturgy-spring-cross-friday",
+   "tone": "شعانيني وفرايحي",
+   "differences": "دورة ١٢ إنجيل في باكر؛ لا صوم انقطاعي",
+   "sources": [
+    "S1",
+    "S4",
+    "S5"
+   ],
+   "gaps": []
+  },
+  {
+   "id": "P21",
+   "scope": "period",
+   "ritePeriodId": 21,
+   "name": "البشارة ٢٩ برمهات",
+   "match": {
+    "type": "coptic_range",
+    "from": [
+     7,
+     29
+    ],
+    "to": [
+     7,
+     29
+    ]
+   },
+   "liturgy": "gregory",
+   "liturgyAlt": "basil",
+   "certainty": "مسند",
+   "decision": "Q1",
+   "template": "liturgy-spring-annunciation-wednesday",
+   "tone": "فرايحي",
+   "differences": "الثالثة والسادسة؛ ألحان البشارة؛ يُلغى لو وقع في أسبوع الآلام",
+   "sources": [
+    "S1",
+    "S4",
+    "S6"
+   ],
+   "gaps": [],
+   "matchNote": "حُسم بقرار جرجس ٢٠٢٦-١٢-٢١: غريغوري، لأن الموقع يصنّف البشارة من الأعياد السيدية الكبرى السبعة."
+  },
+  {
+   "id": "P22",
+   "scope": "period",
+   "ritePeriodId": 22,
+   "name": "جمعة ختام الصوم",
+   "match": {
+    "type": "easter_offset",
+    "offset": -9
+   },
+   "liturgy": "cyril",
+   "liturgyAlt": "basil",
+   "certainty": "مسند",
+   "decision": "Q3",
+   "template": "liturgy-spring-lent-close-friday",
+   "tone": "صيامي",
+   "differences": "نبوات + ميطانيات؛ صلاة القنديل بعد باكر؛ «إي إي إيخون»",
+   "sources": [
+    "S1",
+    "S4",
+    "S7"
+   ],
+   "gaps": [
+    "G6"
+   ]
+  },
+  {
+   "id": "P23",
+   "scope": "period",
+   "ritePeriodId": 23,
+   "name": "سبت لعازر",
+   "match": {
+    "type": "easter_offset",
+    "offset": -8
+   },
+   "liturgy": "basil",
+   "liturgyAlt": null,
+   "certainty": "مؤكد",
+   "decision": null,
+   "template": "liturgy-spring-lazarus-saturday",
+   "tone": "سنوي",
+   "differences": "نبوات في باكر بدون ميطانيات؛ الثالثة والسادسة",
+   "sources": [
+    "S1",
+    "S4"
+   ],
+   "gaps": []
+  },
+  {
+   "id": "P24",
+   "scope": "period",
+   "ritePeriodId": 24,
+   "name": "أحد الشعانين",
+   "match": {
+    "type": "easter_offset",
+    "offset": -7
+   },
+   "liturgy": "gregory",
+   "liturgyAlt": "basil",
+   "certainty": "مسند",
+   "decision": "Q1",
+   "template": null,
+   "tone": "شعانيني وفرايحي",
+   "differences": "دورة ١٢ إنجيل؛ الجناز العام بعد التناول بالنغمة الحزايني",
+   "sources": [
+    "S1",
+    "S4",
+    "S10"
+   ],
+   "gaps": [
+    "G5"
+   ],
+   "templateInherit": false,
+   "matchNote": "حُسم بقرار جرجس ٢٠٢٦-١٢-٢١: غريغوري، لأن الموقع يصنّف أحد الشعانين من الأعياد السيدية الكبرى السبعة."
+  },
+  {
+   "id": "P25",
+   "scope": "period",
+   "ritePeriodId": 25,
+   "name": "اثنين/ثلاثاء/أربعاء البصخة",
+   "match": {
+    "type": "easter_offset_range",
+    "from": -6,
+    "to": -4
+   },
+   "liturgy": "none",
+   "liturgyAlt": null,
+   "certainty": "مؤكد",
+   "decision": null,
+   "template": null,
+   "tone": "حزايني",
+   "differences": "بصخة نهارية وليلية؛ ٥ ساعات؛ «ثوك تي تي جوم» ١٢ مرة؛ ممنوع دخول المذبح",
+   "sources": [
+    "S8",
+    "S10"
+   ],
+   "gaps": [
+    "G4"
+   ],
+   "templateInherit": false
+  },
+  {
+   "id": "P26",
+   "scope": "period",
+   "ritePeriodId": 26,
+   "name": "خميس العهد",
+   "match": {
+    "type": "easter_offset",
+    "offset": -3
+   },
+   "liturgy": "basil",
+   "liturgyAlt": null,
+   "certainty": "مؤكد",
+   "decision": null,
+   "template": null,
+   "tone": "حزايني (سنوي في اللقان والقداس)",
+   "differences": "أطول باكر في السنة؛ لقان خميس العهد؛ التقديسات تذكر الصلب؛ بدون صلاة صلح ولا مجمع",
+   "sources": [
+    "S1",
+    "S4",
+    "S9",
+    "S10"
+   ],
+   "gaps": [
+    "G5",
+    "G6"
+   ],
+   "templateInherit": false
+  },
+  {
+   "id": "P27",
+   "scope": "period",
+   "ritePeriodId": 27,
+   "name": "الجمعة العظيمة",
+   "match": {
+    "type": "easter_offset",
+    "offset": -2
+   },
+   "liturgy": "none",
+   "liturgyAlt": null,
+   "certainty": "مؤكد",
+   "decision": null,
+   "template": null,
+   "tone": "حزايني",
+   "differences": "٦ ساعات؛ طقس الدفنة؛ ٤٠٠ ميطانية؛ لا قداس",
+   "sources": [
+    "S8",
+    "S9",
+    "S10"
+   ],
+   "gaps": [
+    "G4",
+    "G5"
+   ],
+   "templateInherit": false
+  },
+  {
+   "id": "P28",
+   "scope": "period",
+   "ritePeriodId": 28,
+   "name": "سبت الفرح (سبت النور)",
+   "match": {
+    "type": "easter_offset",
+    "offset": -1
+   },
+   "liturgy": "gregory",
+   "liturgyAlt": "basil",
+   "certainty": "مسند",
+   "decision": "Q6",
+   "template": null,
+   "tone": "مزيج حزايني وسنوي",
+   "differences": "سهرة أبو غلامسيس وقراءة الرؤيا؛ بدون صلاة صلح («بشفاعات» بعد الإيمان)",
+   "sources": [
+    "S1",
+    "S7",
+    "S9",
+    "S10"
+   ],
+   "gaps": [
+    "G5"
+   ],
+   "templateInherit": false
+  },
+  {
+   "id": "P29",
+   "scope": "period",
+   "ritePeriodId": 29,
+   "name": "عيد القيامة المجيد",
+   "match": {
+    "type": "easter_offset",
+    "offset": 0
+   },
+   "liturgy": "gregory",
+   "liturgyAlt": null,
+   "certainty": "مؤكد",
+   "decision": null,
+   "template": "liturgy-spring-resurrection",
+   "tone": "فرايحي",
+   "differences": "لا أجبية بعد باكر؛ ألحان القيامة بدل السنكسار؛ دورة ٣+٣+١",
+   "sources": [
+    "S1",
+    "S4",
+    "S7"
+   ],
+   "gaps": [
+    "G3"
+   ]
+  },
+  {
+   "id": "P30",
+   "scope": "period",
+   "ritePeriodId": 30,
+   "name": "الخماسين ١–٣٩",
+   "match": {
+    "type": "easter_offset_range",
+    "from": 1,
+    "to": 38
+   },
+   "liturgy": "basil",
+   "liturgyAlt": "gregory",
+   "certainty": "خلافي",
+   "decision": "Q4",
+   "template": null,
+   "tone": "فرايحي",
+   "differences": "الثالثة والسادسة؛ ألحان القيامة والدورة بدل السنكسار؛ لا صوم أربعاء/جمعة",
+   "sources": [
+    "S1",
+    "S4",
+    "S7"
+   ],
+   "gaps": [
+    "G10"
+   ],
+   "templateByWeekday": {
+    "monday": "liturgy-summer-fifty-monday-fruits-regular",
+    "tuesday": "liturgy-summer-fifty-tuesday-fruits-regular",
+    "wednesday": "liturgy-summer-fifty-wednesday-fruits-regular",
+    "thursday": "liturgy-summer-fifty-thursday-fruits-regular",
+    "friday": "liturgy-summer-fifty-friday-fruits-regular",
+    "saturday": "liturgy-summer-fifty-saturday-fruits-regular",
+    "sunday": "liturgy-summer-fifty-sunday-fruits-regular"
+   }
+  },
+  {
+   "id": "P31",
+   "scope": "period",
+   "ritePeriodId": 31,
+   "name": "عيد الصعود (يوم ٤٠)",
+   "match": {
+    "type": "easter_offset",
+    "offset": 39
+   },
+   "liturgy": "gregory",
+   "liturgyAlt": "basil",
+   "certainty": "مسند",
+   "decision": "Q1",
+   "template": "liturgy-summer-ascension-thursday-fruits-regular",
+   "tone": "فرايحي",
+   "differences": "ألحان الصعود ودورة ٣+٣+١",
+   "sources": [
+    "S1",
+    "S4",
+    "S7"
+   ],
+   "gaps": [],
+   "matchNote": "حُسم بقرار جرجس ٢٠٢٦-١٢-٢١ مع Q1: الغريغوري في الأعياد السيدية الكبرى السبعة، وده يوافق وسم P28."
+  },
+  {
+   "id": "P32",
+   "scope": "period",
+   "ritePeriodId": 32,
+   "name": "٤١–٤٩ (بعد الصعود)",
+   "match": {
+    "type": "easter_offset_range",
+    "from": 40,
+    "to": 48
+   },
+   "liturgy": "basil",
+   "liturgyAlt": null,
+   "certainty": "مؤكد",
+   "decision": null,
+   "template": null,
+   "tone": "فرايحي",
+   "differences": "ألحان الصعود بدل السنكسار؛ دورة ٣ مرات في الهيكل",
+   "sources": [
+    "S1",
+    "S4"
+   ],
+   "gaps": [],
+   "templateByWeekday": {
+    "monday": "liturgy-summer-after-ascension-monday-fruits-regular",
+    "tuesday": "liturgy-summer-after-ascension-tuesday-fruits-regular",
+    "wednesday": "liturgy-summer-after-ascension-wednesday-fruits-regular",
+    "thursday": "liturgy-summer-after-ascension-thursday-fruits-regular",
+    "friday": "liturgy-summer-after-ascension-friday-fruits-regular",
+    "saturday": "liturgy-summer-after-ascension-saturday-fruits-regular",
+    "sunday": "liturgy-summer-after-ascension-sunday-fruits-regular"
+   }
+  },
+  {
+   "id": "P33",
+   "scope": "period",
+   "ritePeriodId": 33,
+   "name": "عيد العنصرة (يوم ٥٠)",
+   "match": {
+    "type": "easter_offset",
+    "offset": 49
+   },
+   "liturgy": "gregory",
+   "liturgyAlt": null,
+   "certainty": "مؤكد",
+   "decision": null,
+   "template": "liturgy-summer-pentecost-sunday-water-regular",
+   "tone": "فرايحي",
+   "differences": "الساعة الثالثة فقط بدون قطع؛ السجدة: الأولى والثانية فرايحي والثالثة سنوي",
+   "sources": [
+    "S1",
+    "S4",
+    "S7"
+   ],
+   "gaps": []
+  },
+  {
+   "id": "P34",
+   "scope": "period",
+   "ritePeriodId": 34,
+   "name": "دخول مصر ٢٤ بشنس",
+   "match": {
+    "type": "coptic_fixed",
+    "month": 9,
+    "day": 24
+   },
+   "liturgy": "basil",
+   "liturgyAlt": null,
+   "certainty": "مؤكد",
+   "decision": null,
+   "template": "liturgy-spring-egypt-tuesday-fruits",
+   "tone": "فرايحي",
+   "differences": "ألحان العيد؛ في الخماسين تُقدَّم ألحان القيامة على العيد",
+   "sources": [
+    "S1",
+    "S4",
+    "S6"
+   ],
+   "gaps": []
+  },
+  {
+   "id": "P35",
+   "scope": "period",
+   "ritePeriodId": 35,
+   "name": "صوم الرسل",
+   "match": {
+    "type": "hybrid",
+    "start": {
+     "easterOffset": 50
+    },
+    "end": {
+     "coptic": [
+      11,
+      4
+     ]
+    }
+   },
+   "liturgy": "basil",
+   "liturgyAlt": null,
+   "certainty": "مؤكد",
+   "decision": null,
+   "template": null,
+   "tone": "سنوي",
+   "differences": "الثالثة والسادسة والتاسعة؛ «جي إفميفي» ماعدا السبت والأحد",
+   "sources": [
+    "S1",
+    "S4"
+   ],
+   "gaps": [],
+   "templateByWeekday": {
+    "monday": "liturgy-summer-apostles-fast-monday-water-fast",
+    "tuesday": "liturgy-summer-apostles-fast-tuesday-water-fast",
+    "wednesday": "liturgy-summer-apostles-fast-wednesday-water-fast",
+    "thursday": "liturgy-summer-apostles-fast-thursday-water-fast",
+    "friday": "liturgy-summer-apostles-fast-friday-water-fast",
+    "saturday": "liturgy-summer-apostles-fast-saturday-water-regular",
+    "sunday": "liturgy-summer-apostles-fast-sunday-water-regular"
+   }
+  },
+  {
+   "id": "P36",
+   "scope": "period",
+   "ritePeriodId": 36,
+   "name": "عيد الرسل ٥ أبيب",
+   "match": {
+    "type": "coptic_fixed",
+    "month": 11,
+    "day": 5
+   },
+   "liturgy": "basil",
+   "liturgyAlt": null,
+   "certainty": "مؤكد",
+   "decision": null,
+   "template": "liturgy-summer-apostles-feast-monday-water-regular",
+   "tone": "سنوي",
+   "differences": "لقان الرسل بعد باكر؛ الثالثة والسادسة",
+   "sources": [
+    "S1",
+    "S4"
+   ],
+   "gaps": [
+    "G6"
+   ]
+  },
+  {
+   "id": "P37",
+   "scope": "period",
+   "ritePeriodId": 37,
+   "name": "٦–٣٠ أبيب",
+   "match": {
+    "type": "coptic_range",
+    "from": [
+     11,
+     6
+    ],
+    "to": [
+     11,
+     30
+    ]
+   },
+   "liturgy": "basil",
+   "liturgyAlt": null,
+   "certainty": "مؤكد",
+   "decision": null,
+   "template": null,
+   "tone": "سنوي",
+   "differences": "الثالثة والسادسة؛ الأربعاء والجمعة للتاسعة",
+   "sources": [
+    "S1",
+    "S4"
+   ],
+   "gaps": [],
+   "templateByWeekday": {
+    "monday": "liturgy-summer-annual-monday-water-regular",
+    "tuesday": "liturgy-summer-annual-tuesday-water-regular",
+    "wednesday": "liturgy-summer-annual-wednesday-water-fast",
+    "thursday": "liturgy-summer-annual-thursday-water-regular",
+    "friday": "liturgy-summer-annual-friday-water-fast",
+    "saturday": "liturgy-summer-annual-saturday-water-regular",
+    "sunday": "liturgy-summer-annual-sunday-water-regular"
+   }
+  },
+  {
+   "id": "P38",
+   "scope": "period",
+   "ritePeriodId": 38,
+   "name": "صوم العذراء ١–١٥ مسرى",
+   "match": {
+    "type": "coptic_range",
+    "from": [
+     12,
+     1
+    ],
+    "to": [
+     12,
+     15
+    ]
+   },
+   "liturgy": "basil",
+   "liturgyAlt": null,
+   "certainty": "مؤكد",
+   "decision": null,
+   "template": null,
+   "tone": "سنوي",
+   "differences": "الثالثة والسادسة والتاسعة؛ «جي إفميفي» ماعدا السبت والأحد",
+   "sources": [
+    "S1",
+    "S4"
+   ],
+   "gaps": [],
+   "templateByWeekday": {
+    "monday": "liturgy-summer-virgin-fast-monday-water-fast",
+    "tuesday": "liturgy-summer-virgin-fast-tuesday-water-fast",
+    "wednesday": "liturgy-summer-virgin-fast-wednesday-water-fast",
+    "thursday": "liturgy-summer-virgin-fast-thursday-water-fast",
+    "friday": "liturgy-summer-virgin-fast-friday-water-fast",
+    "saturday": "liturgy-summer-virgin-fast-saturday-water-regular",
+    "sunday": "liturgy-summer-virgin-fast-sunday-water-regular"
+   }
+  },
+  {
+   "id": "P39",
+   "scope": "period",
+   "ritePeriodId": 39,
+   "name": "عيد التجلي ١٣ مسرى",
+   "match": {
+    "type": "coptic_fixed",
+    "month": 12,
+    "day": 13
+   },
+   "liturgy": "basil",
+   "liturgyAlt": "gregory",
+   "certainty": "مسند",
+   "decision": "Q2",
+   "template": "liturgy-summer-transfiguration-thursday-water-regular",
+   "tone": "فرايحي",
+   "differences": "الثالثة والسادسة؛ ألحان التجلي",
+   "sources": [
+    "S1",
+    "S4",
+    "S18"
+   ],
+   "gaps": [],
+   "matchNote": "حُسم بقرار جرجس ٢٠٢٦-١٢-٢١: باسيلي، لأن الموقع يصنّف التجلي من الأعياد السيدية الصغرى."
+  },
+  {
+   "id": "P40",
+   "scope": "period",
+   "ritePeriodId": 40,
+   "name": "عيد العذراء ١٦ مسرى",
+   "match": {
+    "type": "coptic_fixed",
+    "month": 12,
+    "day": 16
+   },
+   "liturgy": "basil",
+   "liturgyAlt": null,
+   "certainty": "مؤكد",
+   "decision": null,
+   "template": "liturgy-summer-virgin-feast-sunday-water-regular",
+   "tone": "سنوي",
+   "differences": "الثالثة والسادسة؛ ألحان العذراء",
+   "sources": [
+    "S1",
+    "S4"
+   ],
+   "gaps": []
+  },
+  {
+   "id": "P41",
+   "scope": "period",
+   "ritePeriodId": 41,
+   "name": "١٧ مسرى – آخر النسيء",
+   "match": {
+    "type": "coptic_range",
+    "from": [
+     12,
+     17
+    ],
+    "to": [
+     13,
+     6
+    ]
+   },
+   "liturgy": "basil",
+   "liturgyAlt": null,
+   "certainty": "مؤكد",
+   "decision": null,
+   "template": null,
+   "tone": "سنوي",
+   "differences": "الثالثة والسادسة؛ الأربعاء والجمعة للتاسعة",
+   "sources": [
+    "S1",
+    "S4"
+   ],
+   "gaps": [],
+   "templateByWeekday": {
+    "sunday": "liturgy-summer-annual-sunday-water-regular",
+    "weekday": "liturgy-summer-annual-*-water-regular"
+   }
+  },
+  {
+   "id": "P42",
+   "scope": "period",
+   "ritePeriodId": 42,
+   "name": "تذكار ٢٩ من الشهر القبطي",
+   "match": {
+    "type": "monthly_day",
+    "day": 29,
+    "exceptMonths": [
+     5,
+     6
+    ]
+   },
+   "liturgy": "basil",
+   "liturgyAlt": null,
+   "certainty": "مؤكد",
+   "decision": null,
+   "template": "liturgy-month-29",
+   "tone": "فرايحي",
+   "differences": "أرباع البشارة ثم الميلاد ثم القيامة في المردات والتوزيع",
+   "sources": [
+    "S1",
+    "S4",
+    "S6"
+   ],
+   "gaps": [
+    "G10"
+   ]
+  },
+  {
+   "id": "F01",
+   "scope": "fixed",
+   "name": "عيد النيروز (رأس السنة القبطية)",
+   "match": {
+    "type": "coptic_fixed",
+    "month": 1,
+    "day": 1
+   },
+   "parentPeriod": 1,
+   "liturgy": "basil",
+   "certainty": "مؤكد",
+   "decision": null,
+   "template": "liturgy-tout-nayrouz",
+   "precedenceRank": 2
+  },
+  {
+   "id": "F02",
+   "scope": "fixed",
+   "name": "عيد الصليب المجيد",
+   "match": {
+    "type": "coptic_fixed",
+    "month": 1,
+    "day": 17,
+    "days": 3
+   },
+   "parentPeriod": 2,
+   "liturgy": "basil",
+   "certainty": "مؤكد",
+   "decision": null,
+   "template": "liturgy-tout-cross",
+   "precedenceRank": 2
+  },
+  {
+   "id": "F03",
+   "scope": "fixed",
+   "name": "برمون عيد الميلاد",
+   "match": {
+    "type": "coptic_fixed",
+    "month": 4,
+    "day": 28
+   },
+   "parentPeriod": 6,
+   "liturgy": "basil",
+   "certainty": "مؤكد",
+   "decision": null,
+   "template": "liturgy-paramon-nativity",
+   "precedenceRank": 2
+  },
+  {
+   "id": "F04",
+   "scope": "fixed",
+   "name": "عيد الميلاد المجيد",
+   "match": {
+    "type": "coptic_fixed",
+    "month": 4,
+    "day": 29
+   },
+   "parentPeriod": 7,
+   "liturgy": "gregory",
+   "certainty": "مؤكد",
+   "decision": null,
+   "template": "liturgy-feast-nativity",
+   "precedenceRank": 1
+  },
+  {
+   "id": "F05",
+   "scope": "fixed",
+   "name": "ثاني أيام عيد الميلاد",
+   "match": {
+    "type": "coptic_fixed",
+    "month": 4,
+    "day": 30
+   },
+   "parentPeriod": 8,
+   "liturgy": "basil",
+   "certainty": "مؤكد",
+   "decision": null,
+   "template": "liturgy-winter-postnativity-base-0-*-normal",
+   "precedenceRank": 2
+  },
+  {
+   "id": "F06",
+   "scope": "fixed",
+   "name": "عيد الختان المجيد",
+   "match": {
+    "type": "coptic_fixed",
+    "month": 5,
+    "day": 6
+   },
+   "parentPeriod": 9,
+   "liturgy": "basil",
+   "certainty": "مؤكد",
+   "decision": null,
+   "template": "liturgy-feast-circumcision",
+   "precedenceRank": 1
+  },
+  {
+   "id": "F07",
+   "scope": "fixed",
+   "name": "برمون عيد الغطاس",
+   "match": {
+    "type": "coptic_fixed",
+    "month": 5,
+    "day": 10
+   },
+   "parentPeriod": 11,
+   "liturgy": "basil",
+   "certainty": "مؤكد",
+   "decision": null,
+   "template": "liturgy-paramon-epiphany",
+   "precedenceRank": 2
+  },
+  {
+   "id": "F08",
+   "scope": "fixed",
+   "name": "عيد الغطاس المجيد",
+   "match": {
+    "type": "coptic_fixed",
+    "month": 5,
+    "day": 11
+   },
+   "parentPeriod": 12,
+   "liturgy": "gregory",
+   "certainty": "مؤكد",
+   "decision": null,
+   "template": "liturgy-feast-epiphany",
+   "precedenceRank": 1
+  },
+  {
+   "id": "F09",
+   "scope": "fixed",
+   "name": "ثاني أيام عيد الغطاس",
+   "match": {
+    "type": "coptic_fixed",
+    "month": 5,
+    "day": 12
+   },
+   "parentPeriod": 13,
+   "liturgy": "basil",
+   "certainty": "مؤكد",
+   "decision": null,
+   "template": "liturgy-spring-epiphany-second-wednesday",
+   "precedenceRank": 2
+  },
+  {
+   "id": "F10",
+   "scope": "fixed",
+   "name": "عيد عرس قانا الجليل",
+   "match": {
+    "type": "coptic_fixed",
+    "month": 5,
+    "day": 13
+   },
+   "parentPeriod": 14,
+   "liturgy": "basil",
+   "certainty": "مؤكد",
+   "decision": null,
+   "template": "liturgy-feast-cana",
+   "precedenceRank": 1
+  },
+  {
+   "id": "F11",
+   "scope": "fixed",
+   "name": "عيد دخول السيد المسيح الهيكل",
+   "match": {
+    "type": "coptic_fixed",
+    "month": 6,
+    "day": 8
+   },
+   "parentPeriod": 17,
+   "liturgy": "basil",
+   "certainty": "مؤكد",
+   "decision": null,
+   "template": "liturgy-feast-presentation",
+   "precedenceRank": 1
+  },
+  {
+   "id": "F12",
+   "scope": "fixed",
+   "name": "عيد ظهور الصليب",
+   "match": {
+    "type": "coptic_fixed",
+    "month": 7,
+    "day": 10
+   },
+   "parentPeriod": 20,
+   "liturgy": "basil",
+   "certainty": "مؤكد",
+   "decision": null,
+   "template": "liturgy-spring-cross-friday",
+   "precedenceRank": 1
+  },
+  {
+   "id": "F13",
+   "scope": "fixed",
+   "name": "عيد البشارة المجيد",
+   "match": {
+    "type": "coptic_fixed",
+    "month": 7,
+    "day": 29
+   },
+   "parentPeriod": 21,
+   "liturgy": "gregory",
+   "certainty": "مسند",
+   "decision": "Q1",
+   "template": "liturgy-spring-annunciation-wednesday",
+   "precedenceRank": 1,
+   "liturgyAlt": "basil",
+   "matchNote": "حُسم بقرار جرجس ٢٠٢٦-١٢-٢١: غريغوري، لأن الموقع يصنّف البشارة من الأعياد السيدية الكبرى السبعة."
+  },
+  {
+   "id": "F14",
+   "scope": "fixed",
+   "name": "عيد دخول السيد المسيح أرض مصر",
+   "match": {
+    "type": "coptic_fixed",
+    "month": 9,
+    "day": 24
+   },
+   "parentPeriod": 34,
+   "liturgy": "basil",
+   "certainty": "مؤكد",
+   "decision": null,
+   "template": "liturgy-spring-egypt-tuesday-fruits",
+   "precedenceRank": 1
+  },
+  {
+   "id": "F15",
+   "scope": "fixed",
+   "name": "عيد الآباء الرسل",
+   "match": {
+    "type": "coptic_fixed",
+    "month": 11,
+    "day": 5
+   },
+   "parentPeriod": 36,
+   "liturgy": "basil",
+   "certainty": "مؤكد",
+   "decision": null,
+   "template": "liturgy-summer-apostles-feast-monday-water-regular",
+   "precedenceRank": 1
+  },
+  {
+   "id": "F16",
+   "scope": "fixed",
+   "name": "عيد التجلي المجيد",
+   "match": {
+    "type": "coptic_fixed",
+    "month": 12,
+    "day": 13
+   },
+   "parentPeriod": 39,
+   "liturgy": "basil",
+   "certainty": "مسند",
+   "decision": "Q2",
+   "template": "liturgy-summer-transfiguration-thursday-water-regular",
+   "precedenceRank": 1,
+   "liturgyAlt": "gregory",
+   "matchNote": "حُسم بقرار جرجس ٢٠٢٦-١٢-٢١: باسيلي، لأن الموقع يصنّف التجلي من الأعياد السيدية الصغرى."
+  },
+  {
+   "id": "F17",
+   "scope": "fixed",
+   "name": "عيد السيدة العذراء (إعلان إصعاد جسدها)",
+   "match": {
+    "type": "coptic_fixed",
+    "month": 12,
+    "day": 16
+   },
+   "parentPeriod": 40,
+   "liturgy": "basil",
+   "certainty": "مؤكد",
+   "decision": null,
+   "template": "liturgy-summer-virgin-feast-sunday-water-regular",
+   "precedenceRank": 1
+  },
+  {
+   "id": "F18",
+   "scope": "fixed",
+   "name": "دخول السيدة العذراء الهيكل",
+   "match": {
+    "type": "coptic_fixed",
+    "month": 4,
+    "day": 3
+   },
+   "parentPeriod": 5,
+   "liturgy": "basil",
+   "certainty": "مؤكد",
+   "decision": null,
+   "template": "liturgy-feast-virgin",
+   "precedenceRank": 1
+  },
+  {
+   "id": "F19",
+   "scope": "fixed",
+   "name": "نياحة السيدة العذراء مريم",
+   "match": {
+    "type": "coptic_fixed",
+    "month": 5,
+    "day": 21
+   },
+   "parentPeriod": 14,
+   "liturgy": "basil",
+   "certainty": "مؤكد",
+   "decision": null,
+   "template": "liturgy-feast-virgin",
+   "precedenceRank": 1
+  },
+  {
+   "id": "F20",
+   "scope": "fixed",
+   "name": "ميلاد السيدة العذراء مريم",
+   "match": {
+    "type": "coptic_fixed",
+    "month": 9,
+    "day": 1
+   },
+   "parentPeriod": 37,
+   "liturgy": "basil",
+   "certainty": "مؤكد",
+   "decision": null,
+   "template": "liturgy-feast-virgin",
+   "precedenceRank": 1
+  },
+  {
+   "id": "M01",
+   "scope": "movable",
+   "name": "فصح يونان",
+   "match": {
+    "type": "easter_offset",
+    "offset": -66
+   },
+   "parentPeriod": 16,
+   "liturgy": "basil",
+   "certainty": "مؤكد",
+   "decision": null,
+   "template": "liturgy-spring-jonah-passover-thursday",
+   "precedenceRank": 1
+  },
+  {
+   "id": "M02",
+   "scope": "movable",
+   "name": "أحد الرفاع",
+   "match": {
+    "type": "easter_offset",
+    "offset": -56
+   },
+   "parentPeriod": 18,
+   "liturgy": "basil",
+   "certainty": "مؤكد",
+   "decision": null,
+   "template": null,
+   "precedenceRank": 6,
+   "templateInherit": true
+  },
+  {
+   "id": "M03",
+   "scope": "movable",
+   "name": "بدء الصوم (التمهيد)",
+   "match": {
+    "type": "easter_offset",
+    "offset": -55
+   },
+   "parentPeriod": 19,
+   "liturgy": "cyril",
+   "certainty": "مسند",
+   "decision": "Q3",
+   "template": "liturgy-spring-lent-open-monday",
+   "precedenceRank": 6
+  },
+  {
+   "id": "M04",
+   "scope": "movable",
+   "name": "بدء الأربعين",
+   "match": {
+    "type": "easter_offset",
+    "offset": -48
+   },
+   "parentPeriod": 19,
+   "liturgy": "cyril",
+   "certainty": "مسند",
+   "decision": "Q3",
+   "template": "liturgy-spring-lent-weekday-monday",
+   "precedenceRank": 6
+  },
+  {
+   "id": "M05",
+   "scope": "movable",
+   "name": "جمعة ختام الصوم",
+   "match": {
+    "type": "easter_offset",
+    "offset": -9
+   },
+   "parentPeriod": 22,
+   "liturgy": "cyril",
+   "certainty": "مسند",
+   "decision": "Q3",
+   "template": "liturgy-spring-lent-close-friday",
+   "precedenceRank": 1
+  },
+  {
+   "id": "M06",
+   "scope": "movable",
+   "name": "سبت لعازر",
+   "match": {
+    "type": "easter_offset",
+    "offset": -8
+   },
+   "parentPeriod": 23,
+   "liturgy": "basil",
+   "certainty": "مؤكد",
+   "decision": null,
+   "template": "liturgy-spring-lazarus-saturday",
+   "precedenceRank": 1
+  },
+  {
+   "id": "M07",
+   "scope": "movable",
+   "name": "أحد الشعانين",
+   "match": {
+    "type": "easter_offset",
+    "offset": -7
+   },
+   "parentPeriod": 24,
+   "liturgy": "gregory",
+   "certainty": "مسند",
+   "decision": "Q1",
+   "template": null,
+   "precedenceRank": 1,
+   "templateInherit": true,
+   "liturgyAlt": "basil",
+   "matchNote": "حُسم بقرار جرجس ٢٠٢٦-١٢-٢١: غريغوري، لأن الموقع يصنّف أحد الشعانين من الأعياد السيدية الكبرى السبعة."
+  },
+  {
+   "id": "M08",
+   "scope": "movable",
+   "name": "خميس العهد",
+   "match": {
+    "type": "easter_offset",
+    "offset": -3
+   },
+   "parentPeriod": 26,
+   "liturgy": "basil",
+   "certainty": "مؤكد",
+   "decision": null,
+   "template": null,
+   "precedenceRank": 1,
+   "templateInherit": true
+  },
+  {
+   "id": "M09",
+   "scope": "movable",
+   "name": "الجمعة العظيمة",
+   "match": {
+    "type": "easter_offset",
+    "offset": -2
+   },
+   "parentPeriod": 27,
+   "liturgy": "none",
+   "certainty": "مؤكد",
+   "decision": null,
+   "template": null,
+   "precedenceRank": 1,
+   "templateInherit": true
+  },
+  {
+   "id": "M10",
+   "scope": "movable",
+   "name": "سبت الفرح (سبت النور)",
+   "match": {
+    "type": "easter_offset",
+    "offset": -1
+   },
+   "parentPeriod": 28,
+   "liturgy": "gregory",
+   "certainty": "مسند",
+   "decision": "Q6",
+   "template": null,
+   "precedenceRank": 1,
+   "templateInherit": true
+  },
+  {
+   "id": "M11",
+   "scope": "movable",
+   "name": "عيد القيامة المجيد",
+   "match": {
+    "type": "easter_offset",
+    "offset": 0
+   },
+   "parentPeriod": 29,
+   "liturgy": "gregory",
+   "certainty": "مؤكد",
+   "decision": null,
+   "template": "liturgy-spring-resurrection",
+   "precedenceRank": 1
+  },
+  {
+   "id": "M12",
+   "scope": "movable",
+   "name": "شم النسيم",
+   "match": {
+    "type": "easter_offset",
+    "offset": 1
+   },
+   "parentPeriod": 30,
+   "liturgy": "basil",
+   "certainty": "مؤكد",
+   "decision": null,
+   "template": null,
+   "precedenceRank": 6,
+   "templateInherit": true
+  },
+  {
+   "id": "M13",
+   "scope": "movable",
+   "name": "أحد توما (الأحد الجديد)",
+   "match": {
+    "type": "easter_offset",
+    "offset": 7
+   },
+   "parentPeriod": 30,
+   "liturgy": "basil",
+   "certainty": "مؤكد",
+   "decision": null,
+   "template": "liturgy-feast-thomas",
+   "precedenceRank": 1
+  },
+  {
+   "id": "M14",
+   "scope": "movable",
+   "name": "عيد الصعود المجيد",
+   "match": {
+    "type": "easter_offset",
+    "offset": 39
+   },
+   "parentPeriod": 31,
+   "liturgy": "gregory",
+   "certainty": "مسند",
+   "decision": "Q1",
+   "template": "liturgy-summer-ascension-thursday-fruits-regular",
+   "precedenceRank": 1,
+   "matchNote": "حُسم بقرار جرجس ٢٠٢٦-١٢-٢١ مع Q1: الغريغوري في الأعياد السيدية الكبرى السبعة، وده يوافق وسم P28."
+  },
+  {
+   "id": "M15",
+   "scope": "movable",
+   "name": "عيد العنصرة المجيد",
+   "match": {
+    "type": "easter_offset",
+    "offset": 49
+   },
+   "parentPeriod": 33,
+   "liturgy": "gregory",
+   "certainty": "مؤكد",
+   "decision": null,
+   "template": "liturgy-summer-pentecost-sunday-water-regular",
+   "precedenceRank": 1
+  },
+  {
+   "id": "MO21",
+   "scope": "monthly",
+   "name": "تذكار السيدة العذراء الشهري",
+   "match": {
+    "type": "monthly_day",
+    "day": 21
+   },
+   "parentPeriod": 5,
+   "liturgy": "basil",
+   "certainty": "مؤكد",
+   "decision": null,
+   "template": "liturgy-range-mary-weekday-water-regular-watos",
+   "precedenceRank": 5
+  },
+  {
+   "id": "MO12",
+   "scope": "monthly",
+   "name": "تذكار الملاك ميخائيل الشهري",
+   "match": {
+    "type": "monthly_day",
+    "day": 12
+   },
+   "parentPeriod": 5,
+   "liturgy": "basil",
+   "certainty": "مؤكد",
+   "decision": null,
+   "template": "liturgy-range-michael-monthly-weekday-crops-regular-watos",
+   "precedenceRank": 5
+  },
+  {
+   "id": "MO29",
+   "scope": "monthly",
+   "name": "تذكار البشارة والميلاد والقيامة",
+   "match": {
+    "type": "monthly_day",
+    "day": 29,
+    "exceptMonths": [
+     5,
+     6
+    ]
+   },
+   "parentPeriod": 42,
+   "liturgy": "basil",
+   "certainty": "مؤكد",
+   "decision": null,
+   "template": "liturgy-month-29",
+   "precedenceRank": 5
+  }
+ ]
+}
