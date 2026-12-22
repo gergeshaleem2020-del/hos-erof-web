@@ -55,7 +55,63 @@
     For more details:
     * https://docs.flutter.dev/platform-integration/web/initialization
   -->
-  <script src="flutter_bootstrap.js" async></script>
-<script src="offline.js" defer></script>
+  <script>
+(() => {
+  // A controlling offline worker owns one coherent snapshot. An uncontrolled
+  // page (including the Google Sites iframe) needs fresh, versioned HTTP URLs.
+  const controlled = !!navigator.serviceWorker?.controller;
+  const root = new URL(document.baseURI);
+  const nativeFetch = window.fetch.bind(window);
+  const loadScript = (path, version) => {
+    const url = new URL(path, root);
+    if (version) url.searchParams.set('hosrev', version);
+    const script = document.createElement('script');
+    script.src = url.href;
+    script.async = true;
+    document.body.appendChild(script);
+  };
+  const start = version => {
+    if (version && !controlled) {
+      window.__hosWebVersion = version;
+      const assetUrl = input => {
+        try {
+          const u = new URL(input, root);
+          if (u.origin === root.origin && u.pathname.startsWith(root.pathname) &&
+              (u.pathname.startsWith(root.pathname + 'assets/') ||
+               u.pathname === root.pathname + 'main.dart.js')) {
+            u.searchParams.set('hosrev', version);
+            return u.href;
+          }
+        } catch (_) {}
+        return null;
+      };
+      window.fetch = (input, init) => {
+        if (input instanceof Request) {
+          const u = input.method === 'GET' ? assetUrl(input.url) : null;
+          return nativeFetch(u ? new Request(u, input) : input, init);
+        }
+        const u = assetUrl(input);
+        return nativeFetch(u || input, init);
+      };
+      const open = XMLHttpRequest.prototype.open;
+      XMLHttpRequest.prototype.open = function(method, url, ...rest) {
+        return open.call(this, method, /^(GET|HEAD)$/i.test(method) ? (assetUrl(url) || url) : url, ...rest);
+      };
+    }
+    loadScript('flutter_bootstrap.js', version);
+    loadScript('offline.js', version);
+  };
+  if (controlled) { start(null); return; }
+  const release = new URL('updates/web-release.json', root);
+  release.searchParams.set('check', Date.now().toString());
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 3500);
+  nativeFetch(release, {cache:'no-store', signal:controller.signal})
+    .then(r => r.ok ? r.json() : Promise.reject(new Error('release unavailable')))
+    .then(r => start(/^[0-9a-f]{24}$/.test(r.version) ? r.version : Date.now().toString()))
+    .catch(() => start(navigator.onLine ? Date.now().toString() : null))
+    .finally(() => clearTimeout(timeout));
+})();
+  </script>
 </body>
 </html>
