@@ -13,7 +13,7 @@ const embedded=new URLSearchParams(location.search).get('embed')==='1';
 if(embedded){document.body.classList.add('embedded');if(new URLSearchParams(location.search).get('theme')==='light')document.body.classList.add('light-embed');}
 // Flutter's RTL platform-view slot can displace an iframe on wide layouts.
 // Center just this same-origin frame in its already constrained application column.
-if(embedded){const frame=window.frameElement;const centerFrame=()=>{if(!frame)return;frame.style.transform='';const r=frame.getBoundingClientRect();const offset=(parent.innerWidth-r.width)/2-r.left;if(Math.abs(offset)>0.5)frame.style.transform='translateX('+offset+'px)';};requestAnimationFrame(centerFrame);setTimeout(centerFrame,150);parent.addEventListener('resize',centerFrame);new ResizeObserver(centerFrame).observe(frame);}
+if(embedded&&window.frameElement){const frame=window.frameElement;const centerFrame=()=>{if(!frame)return;frame.style.transform='';const r=frame.getBoundingClientRect();const offset=(parent.innerWidth-r.width)/2-r.left;if(Math.abs(offset)>0.5)frame.style.transform='translateX('+offset+'px)';};requestAnimationFrame(centerFrame);setTimeout(centerFrame,150);parent.addEventListener('resize',centerFrame);new ResizeObserver(centerFrame).observe(frame);}
 
 let screen='home',cur=null,mode='plain',pg=1,readingSize=25,run=0,search='';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -32,12 +32,16 @@ function render(){document.body.dataset.screen=screen;let ticket=++run;back.hidd
  if(screen==='hymn'){
  main.innerHTML=heading((cur.variants.marked?'ألحان بالهزات':'الألحان')+' • '+cur.sourceGroup,cur.title)+'<div id="toolbar" class="toolbar"></div><div id="content"></div>';
  const bar=$('#toolbar'),content=$('#content');
- const plain=btn(cur.variants.arabized?'قبطي معرّب':'عربي',()=>{mode='plain';render()},mode==='plain'?'active':'');
- const marks=btn('بالهزات',()=>{mode='marked';render()},mode==='marked'?'active':'');marks.disabled=!cur.variants.marked; if(marks.disabled)marks.title='الهزات غير مطبوعة لهذا اللحن في المصدر';
- bar.append(plain,marks);
- if(mode==='plain'){if(cur.variants.arabized){const t=btn('العربي',()=>{mode='translation';render()});t.disabled=!cur.plainBlocks.some(x=>x.language==='arabic');bar.append(t)}sizeControls(bar);plainContent(content,cur,false)}
- else if(mode==='translation'){const t=btn('العربي',()=>{},'active');bar.append(t);sizeControls(bar);plainContent(content,cur,true); }
- else {sizeControls(bar);mountFlow(content,flowData.hymns[cur.id],flowData.glyphs)}
+ const hasPlain=!!cur.variants.arabized,hasArabic=cur.plainBlocks.some(x=>x.language==='arabic');
+ const plain=btn('قبطي معرّب',()=>{mode='plain';render()},mode==='plain'&&hasPlain?'active':'');
+ plain.disabled=!hasPlain;
+ const marks=btn('بالهزات',()=>{mode='marked';render()},mode==='marked'?'active':'');marks.disabled=!cur.variants.marked;
+ if(marks.disabled)marks.title='الهزات غير مطبوعة لهذا اللحن في المصدر';
+ const translation=btn('العربي',()=>{mode='translation';render()},(mode==='translation'||(mode==='plain'&&!hasPlain))?'active':'');
+ translation.disabled=!hasArabic; if(!hasArabic)translation.title='العربي غير متاح في المصدر';
+ bar.append(plain,marks,translation);sizeControls(bar);
+ if(mode==='marked')mountFlow(content,flowData.hymns[cur.id],flowData.glyphs);
+ else plainContent(content,cur,mode==='translation');
  const navigation=cur.variants.marked?markedEntries:entries;const pos=navigation.indexOf(cur),nav=document.createElement('div');nav.className='paging';const prev=btn('السابق',()=>route('hymn',navigation[pos-1],cur.variants.marked?'marked':'plain'));prev.disabled=pos===0;const next=btn('التالي',()=>route('hymn',navigation[pos+1],cur.variants.marked?'marked':'plain'));next.disabled=pos===navigation.length-1;nav.append(prev,next);if(!embedded)main.append(nav);return}
  if(screen==='book'){
  main.innerHTML=heading('كتب خدمة الشماس',bookName)+'<div class="paging" id="paging"></div><div id="content"></div>';

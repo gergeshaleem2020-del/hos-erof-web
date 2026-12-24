@@ -43,3 +43,9 @@ body.embedded.light-embed .toolbar{background:#f4e7cd}
 /* A single combining damma, directly over its original stroke. */
 .hz-damma{font-size:.88em;bottom:calc(100% - .13em);font-weight:700}
 .hz-arrow-gap{margin-inline-end:.76em}
+
+/* Native WebKit's system-ui fallback can omit Arabic UI glyphs.
+   Use the already-bundled reader fonts for the controls; keep content flow unchanged. */
+body.embedded, body.embedded button, body.embedded input, body.embedded .label {font-family:Naskh,Deja,sans-serif}
+body.embedded .toolbar{flex-wrap:nowrap;gap:6px;width:100%;overflow:visible}
+body.embedded .toolbar button{min-width:0;flex:1 1 0;white-space:nowrap;text-align:center;display:flex;justify-content:center;align-items:center;line-height:1.5;font-size:clamp(13px,3.6vw,16px);padding:8px 4px}
