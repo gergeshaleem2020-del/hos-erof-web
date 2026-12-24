@@ -20,7 +20,13 @@ function fallbackSvg(geo){
  }
  return s;
 }
-const addLabel=(parent,label,cls='')=>{if(!label)return;const e=document.createElement('span');e.className='hz-label '+cls;e.textContent=String(label);parent.append(e)};
+// The printed isolated vowel is a damma, not the letters waw or meem-waw.
+const addLabel=(parent,label,cls='')=>{
+ if(!label)return;const e=document.createElement('span');e.className='hz-label '+cls;
+ const raw=String(label);const marks=raw.split(/\s+/);e.textContent=marks.map(m=>m==='مو'||m==='و'?'\u00a0\u064f':m).join(' ');
+ if(marks.every(m=>m==='مو'||m==='و'))e.classList.add('hz-damma');
+ parent.append(e);
+};
 function splitForFlow(source){
  const items=[], texts=new Map();
  for(const t of source.items){
@@ -89,6 +95,15 @@ export function mountFlow(holder, data, glyphs){
   if(a.group!=null){const stem=r.key.rsplit?r.key.rsplit('-t')[0]:r.key.replace(/-t\d+$/,'');const g=stem+'-g'+String(a.group).replace(/^g/,'');if(ids.has(g))return g;}
   return null;
  }
+ // Straight arrows have their own small gap between the source-linked tokens,
+ // not a stretched underline through the preceding word.
+ for(const r of data.relations){
+  if(r.code!=='H013')continue;
+  const a=adKey(r.start,r),b=adKey(r.end,r);
+  if(!a||!b)continue;
+  const ai=indices.get(a),bi=indices.get(b);
+  if(ai!==bi&&Math.abs(ai-bi)===1)itemEls[Math.min(ai,bi)].classList.add('hz-arrow-gap');
+ }
  const ranges=[];
  for(const r of data.relations){
   const a=adKey(r.start,r),b=adKey(r.end,r);if(!a||!b)continue;
@@ -135,9 +150,9 @@ export function mountFlow(holder, data, glyphs){
     // Documented one-sided arrows are rendered only at their verified origin, with no fabricated target.
     if(!aa||!bb){
       if(r.code!=='H013'){held++;continue;}
-      const a=toLocal(aa||bb),w=f*.78,h=f*.32;
-      const x=Math.max(0,a.x-w),y=a.bottom-f*.16;
-      overlay.append(svgEl('path',{d:g.d,fill:'currentColor','fill-rule':'evenodd',transform:`translate(${x},${y}) scale(${w/g.w},${h/g.h})`}));rendered++;continue;
+      const a=toLocal(aa||bb),w=f*.88,h=f*.28;
+      const x=Math.max(w/2,a.left-f*.22),y=a.y+f*.20;
+      overlay.append(svgEl('path',{d:g.d,fill:'currentColor','fill-rule':'evenodd',transform:`translate(${x},${y}) rotate(-34) translate(${-w/2},${-h/2}) scale(${w/g.w},${h/g.h})`,'data-arrow':'source-end'}));rendered++;continue;
     }
     let a=toLocal(aa),b=toLocal(bb),same=Math.abs(a.y-b.y)<f*1.1;
     if(!same){
@@ -150,7 +165,18 @@ export function mountFlow(holder, data, glyphs){
     let x=Math.min(a.x,b.x),w=Math.abs(a.x-b.x),height;
     if(r.code==='H015'){height=Math.min(f*.34,Math.max(f*.18,w*.34));w=Math.max(w,f*.25);const y=Math.min(a.top,b.top)-height-f*.06;overlay.append(svgEl('path',{d:g.d,fill:'currentColor','fill-rule':'evenodd',transform:`translate(${x},${y}) scale(${w/g.w},${height/g.h})`}));}
     else if(r.code==='H017'||r.code==='H018'){height=f*.39;w=Math.max(w,f*.44);if(r.code==='H018')w=Math.min(w,f*.8);const y=Math.min(a.top,b.top)-height-f*.07;overlay.append(svgEl('path',{d:g.d,fill:'currentColor','fill-rule':'evenodd',transform:`translate(${x},${y}) scale(${w/g.w},${height/g.h})`}));}
-    else{height=r.code==='H013'?Math.min(f*.65,Math.max(f*.42,w*.37)):f*.37;w=Math.max(w,f*.35);const y=Math.max(a.bottom,b.bottom)-f*.15;const flip=b.x>a.x;const angle=r.code==='H013'&&/diagonal|down-left|below/.test((r.position||'')+' '+(r.path||''))?(flip?24:-24):0;const tr=angle?`translate(${x+w/2},${y+height/2}) rotate(${angle}) translate(${flip?w/2:-w/2},${-height/2}) scale(${(flip?-1:1)*w/g.w},${height/g.h})`:`translate(${flip?x+w:x},${y}) scale(${(flip?-1:1)*w/g.w},${height/g.h})`;overlay.append(svgEl('path',{d:g.d,fill:'currentColor','fill-rule':'evenodd',transform:tr}));}
+    else if(r.code==='H013'){
+      const flip=b.x>a.x,desc=(r.position||'')+' '+(r.path||'');
+      const diagonal=/diagonal|down-left|below-left|slanting down/.test(desc);
+      const left=flip?a:b,right=flip?b:a;
+      const gap=right.left-left.right;
+      const aw=f*.88,ah=f*.28;
+      const cx=gap>=0?(right.left+left.right)/2:(a.x+b.x)/2;
+      const cy=/above/.test(desc)?Math.min(a.top,b.top)+f*.17:(a.y+b.y)/2+f*.18;
+      const angle=diagonal?(flip?34:-34):0;
+      overlay.append(svgEl('path',{d:g.d,fill:'currentColor','fill-rule':'evenodd',transform:`translate(${cx},${cy}) rotate(${angle}) translate(${flip?aw/2:-aw/2},${-ah/2}) scale(${(flip?-1:1)*aw/g.w},${ah/g.h})`,'data-arrow':'between','data-relation-key':r.key}));
+    }
+    else{height=f*.37;w=Math.max(w,f*.35);const y=Math.max(a.bottom,b.bottom)-f*.15;const flip=b.x>a.x;const tr=`translate(${flip?x+w:x},${y}) scale(${(flip?-1:1)*w/g.w},${height/g.h})`;overlay.append(svgEl('path',{d:g.d,fill:'currentColor','fill-rule':'evenodd',transform:tr}));}
     rendered++;
    }
    root.dataset.renderedRelations=rendered;root.dataset.heldRelations=held;root.dataset.crossRow=crossRow;

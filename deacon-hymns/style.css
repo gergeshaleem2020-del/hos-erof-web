@@ -39,3 +39,7 @@ body.embedded:not(.light-embed) .toolbar{background:#18050c}
 body.embedded:not(.light-embed) .toolbar button{border-color:#52242f;color:#f5e6c8}
 body.embedded:not(.light-embed) .toolbar button.active{background:#722035;color:#f5e6c8;border-color:#722035}
 body.embedded.light-embed .toolbar{background:#f4e7cd}
+
+/* A single combining damma, directly over its original stroke. */
+.hz-damma{font-size:.88em;bottom:calc(100% - .13em);font-weight:700}
+.hz-arrow-gap{margin-inline-end:.76em}
