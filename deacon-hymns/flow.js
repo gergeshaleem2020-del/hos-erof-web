@@ -137,8 +137,8 @@ export function mountFlow(holder, data, glyphs){
   cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{
    if(!root.isConnected)return;
    for(const chunk of flow.querySelectorAll('.flow-linked')){
-    chunk.style.fontSize='';let w=[...chunk.children].reduce((n,c)=>n+c.getBoundingClientRect().width,0)+Math.max(0,chunk.children.length-1)*parseFloat(getComputedStyle(chunk).columnGap||'0');
-    if(w>flow.clientWidth-2)chunk.style.fontSize=Math.max(12,parseFloat(getComputedStyle(root).fontSize)*(flow.clientWidth-4)/w)+'px';
+    chunk.style.fontSize='';let w=[...chunk.children].reduce((n,c)=>{const st=getComputedStyle(c);return n+c.getBoundingClientRect().width+(parseFloat(st.marginInlineStart)||0)+(parseFloat(st.marginInlineEnd)||0)},0)+Math.max(0,chunk.children.length-1)*parseFloat(getComputedStyle(chunk).columnGap||'0');
+    if(w>flow.clientWidth-5)chunk.style.fontSize=Math.max(12,parseFloat(getComputedStyle(root).fontSize)*(flow.clientWidth-7)/w)+'px';
    }
    const box=root.getBoundingClientRect(),f=parseFloat(getComputedStyle(root).fontSize)||25;
    overlay.setAttribute('viewBox',`0 0 ${box.width} ${box.height}`);overlay.replaceChildren();

@@ -49,3 +49,8 @@ body.embedded.light-embed .toolbar{background:#f4e7cd}
 body.embedded, body.embedded button, body.embedded input, body.embedded .label {font-family:Naskh,Deja,sans-serif}
 body.embedded .toolbar{flex-wrap:nowrap;gap:6px;width:100%;overflow:visible}
 body.embedded .toolbar button{min-width:0;flex:1 1 0;white-space:nowrap;text-align:center;display:flex;justify-content:center;align-items:center;line-height:1.5;font-size:clamp(13px,3.6vw,16px);padding:8px 4px}
+
+/* Small separation between distinct source groups, never between their strokes. */
+.hz-group{padding-inline:.13em}
+.hz-group + .hz-group{margin-inline-start:.12em}
+.flow-linked .hz-group + .hz-group{margin-inline-start:.12em}
