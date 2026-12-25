@@ -112,11 +112,11 @@ export function mountFlow(holder, data, glyphs){
  }
  ranges.sort((a,b)=>a[0]-b[0]);const union=[];
  for(const x of ranges){const last=union.at(-1);if(last&&x[0]<=last[1])last[1]=Math.max(last[1],x[1]);else if(!last||x[0]>last[1])union.push(x);}
- const starts=new Map(union.map(x=>[x[0],x[1]]));
+ const starts=new Map(union.map(x=>[x[0],x[1]])), linkedChunks=[];
  for(let i=0;i<itemEls.length;i++){
   const t=data.items[i];
   if(i&&String(t.text||'').trimStart().startsWith('❖')){const br=document.createElement('span');br.className='flow-break';flow.append(br);}
-  if(starts.has(i)){const c=document.createElement('span');c.className='flow-linked';const end=starts.get(i);while(i<=end)c.append(itemEls[i++]);i--;flow.append(c);}else flow.append(itemEls[i]);
+  if(starts.has(i)){const c=document.createElement('span');c.className='flow-linked';const end=starts.get(i);while(i<=end)c.append(itemEls[i++]);i--;const slot=document.createComment('linked source range');flow.append(slot,c);linkedChunks.push({slot,original:c,members:[...c.children],parts:[]});}else flow.append(itemEls[i]);
  }
  function anchor(a,r){
   const k=adKey(a,r);if(!k)return null;const el=ids.get(k);let rect=el.getBoundingClientRect();
@@ -132,54 +132,96 @@ export function mountFlow(holder, data, glyphs){
   const f=parseFloat(getComputedStyle(root).fontSize)||25,text=el.classList.contains('hz-text');
   return {x:(rect.left+rect.right)/2,y:(rect.top+rect.bottom)/2,top:rect.top+(text?.24*f:0),bottom:rect.bottom-(text?.13*f:0),left:rect.left,right:rect.right,el};
  }
+ // Layout only: every relation stays attached to its two source anchors.
+ // Pack symbols in independent lanes OUTSIDE the visible text, labels and strokes.
  let frame=0;
+ const children=()=>[...flow.children].filter(c=>!c.classList.contains('flow-break'));
+ function rowLayout(f){
+   const rows=[];
+   const bounds=el=>{const r=el.getBoundingClientRect(), y=(r.top+r.bottom)/2;return {el,r,y}};
+   for(const {el,r,y} of children().map(bounds)){
+     let row=rows.at(-1);if(!row||Math.abs(row.y-y)>f*.7){row={y,members:[],top:r.top,bottom:r.bottom,inkTop:Infinity,inkBottom:-Infinity,lanes:{above:[],below:[]}};rows.push(row);}
+     row.members.push(el);row.top=Math.min(row.top,r.top);row.bottom=Math.max(row.bottom,r.bottom);
+     const nodes=el.matches('.hz-text')?[el]:[...el.querySelectorAll('.hz-glyph,.hz-label,.hz-text,.hz-unknown')];
+     for(const n of nodes){let q=n.getBoundingClientRect();if(n.matches('.hz-text')&&n.firstChild){const rg=document.createRange();rg.selectNodeContents(n);const rr=rg.getBoundingClientRect();if(rr.width>0&&rr.height>0)q=rr;}
+       if(q.width>0&&q.height>0){row.inkTop=Math.min(row.inkTop,q.top);row.inkBottom=Math.max(row.inkBottom,q.bottom);}}
+   }
+   for(const row of rows){if(!Number.isFinite(row.inkTop)){row.inkTop=row.top;row.inkBottom=row.bottom;}}
+   return rows;
+ }
+ function rowFor(rows,a){let el=a.el;while(el&&el.parentElement!==flow)el=el.parentElement;let i=rows.findIndex(r=>r.members.includes(el));return i>=0?i:rows.reduce((best,r,i)=>Math.abs(r.y-a.y)<Math.abs(rows[best].y-a.y)?i:best,0);}
  function draw(){
   cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{
    if(!root.isConnected)return;
-   for(const chunk of flow.querySelectorAll('.flow-linked')){
-    chunk.style.fontSize='';let w=[...chunk.children].reduce((n,c)=>{const st=getComputedStyle(c);return n+c.getBoundingClientRect().width+(parseFloat(st.marginInlineStart)||0)+(parseFloat(st.marginInlineEnd)||0)},0)+Math.max(0,chunk.children.length-1)*parseFloat(getComputedStyle(chunk).columnGap||'0');
-    if(w>flow.clientWidth-5)chunk.style.fontSize=Math.max(12,parseFloat(getComputedStyle(root).fontSize)*(flow.clientWidth-7)/w)+'px';
+   const f=parseFloat(getComputedStyle(root).fontSize)||25;
+   // Restore source-linked ranges before recalculating zoom. Only if a range
+   // cannot fit even at the safe minimum size, split it at token boundaries.
+   for(const link of linkedChunks){for(const part of link.parts)part.remove();link.parts=[];for(const m of link.members)link.original.append(m);link.slot.after(link.original);link.original.style.fontSize='';}
+   for(const el of children()){el.style.marginBlockStart='';el.style.marginBlockEnd='';}
+   const childWidth=c=>{const st=getComputedStyle(c);return c.getBoundingClientRect().width+(parseFloat(st.marginInlineStart)||0)+(parseFloat(st.marginInlineEnd)||0)};
+   const available=flow.clientWidth-7;
+   for(const link of linkedChunks){const chunk=link.original;const gap=parseFloat(getComputedStyle(chunk).columnGap||'0'),widths=link.members.map(childWidth);const w=widths.reduce((n,v)=>n+v,0)+Math.max(0,widths.length-1)*gap;
+    if(w<=available)continue;const target=f*available/w;
+    if(target>=12){chunk.style.fontSize=target+'px';continue;}
+    let part=null,total=0,last=link.slot;
+    for(let i=0;i<link.members.length;i++){const el=link.members[i],width=widths[i];if(!part||total+gap+width>available){part=document.createElement('span');part.className='flow-linked';last.after(part);last=part;link.parts.push(part);total=0;}
+     part.append(el);total+=width+(part.children.length>1?gap:0);if(width>available&&part.children.length===1)part.style.fontSize=Math.max(12,f*available/width)+'px';}
+    chunk.remove();
    }
-   const box=root.getBoundingClientRect(),f=parseFloat(getComputedStyle(root).fontSize)||25;
-   overlay.setAttribute('viewBox',`0 0 ${box.width} ${box.height}`);overlay.replaceChildren();
-   const toLocal=p=>({x:p.x-box.left,y:p.y-box.top,top:p.top-box.top,bottom:p.bottom-box.top});
-   let rendered=0,held=0,crossRow=0;
+   const initial=root.getBoundingClientRect();let rows=rowLayout(f),held=0,crossRow=0,placements=[];
+   // All x coordinates are measured from actual anchored tokens; only y lanes move.
    for(const r of data.relations){
-    const aa=anchor(r.start,r),bb=anchor(r.end,r);if(!aa&&!bb){held++;continue;}
-    const g=glyphs[r.code];if(!g){held++;continue;}
-    // Documented one-sided arrows are rendered only at their verified origin, with no fabricated target.
-    if(!aa||!bb){
-      if(r.code!=='H013'){held++;continue;}
-      const a=toLocal(aa||bb),w=f*.88,h=f*.28;
-      const x=Math.max(w/2,a.left-f*.22),y=a.y+f*.20;
-      overlay.append(svgEl('path',{d:g.d,fill:'currentColor','fill-rule':'evenodd',transform:`translate(${x},${y}) rotate(-34) translate(${-w/2},${-h/2}) scale(${w/g.w},${h/g.h})`,'data-arrow':'source-end'}));rendered++;continue;
-    }
-    let a=toLocal(aa),b=toLocal(bb),same=Math.abs(a.y-b.y)<f*1.1;
-    if(!same){
-      crossRow++;
-      // Preserve the source relation, but keep it on its actual endpoint instead of drawing a giant margin bracket.
-      const top=r.code==='H015'||r.code==='H017'||r.code==='H018';const w=f*.42,h=f*.28;
-      const y=top?a.top-h-f*.06:a.bottom-f*.08;
-      overlay.append(svgEl('path',{d:g.d,fill:'currentColor','fill-rule':'evenodd',transform:`translate(${Math.max(0,a.x-w/2)},${y}) scale(${w/g.w},${h/g.h})`,'data-wrap-endpoint':adKey(r.end,r)||''}));rendered++;continue;
-    }
-    let x=Math.min(a.x,b.x),w=Math.abs(a.x-b.x),height;
-    if(r.code==='H015'){height=Math.min(f*.34,Math.max(f*.18,w*.34));w=Math.max(w,f*.25);const y=Math.min(a.top,b.top)-height-f*.06;overlay.append(svgEl('path',{d:g.d,fill:'currentColor','fill-rule':'evenodd',transform:`translate(${x},${y}) scale(${w/g.w},${height/g.h})`}));}
-    else if(r.code==='H017'||r.code==='H018'){height=f*.39;w=Math.max(w,f*.44);if(r.code==='H018')w=Math.min(w,f*.8);const y=Math.min(a.top,b.top)-height-f*.07;overlay.append(svgEl('path',{d:g.d,fill:'currentColor','fill-rule':'evenodd',transform:`translate(${x},${y}) scale(${w/g.w},${height/g.h})`}));}
-    else if(r.code==='H013'){
-      const flip=b.x>a.x,desc=(r.position||'')+' '+(r.path||'');
-      const diagonal=/diagonal|down-left|below-left|slanting down/.test(desc);
-      const left=flip?a:b,right=flip?b:a;
-      const gap=right.left-left.right;
-      const aw=f*.88,ah=f*.28;
-      const cx=gap>=0?(right.left+left.right)/2:(a.x+b.x)/2;
-      const cy=/above/.test(desc)?Math.min(a.top,b.top)+f*.17:(a.y+b.y)/2+f*.18;
-      const angle=diagonal?(flip?34:-34):0;
-      overlay.append(svgEl('path',{d:g.d,fill:'currentColor','fill-rule':'evenodd',transform:`translate(${cx},${cy}) rotate(${angle}) translate(${flip?aw/2:-aw/2},${-ah/2}) scale(${(flip?-1:1)*aw/g.w},${ah/g.h})`,'data-arrow':'between','data-relation-key':r.key}));
-    }
-    else{height=f*.37;w=Math.max(w,f*.35);const y=Math.max(a.bottom,b.bottom)-f*.15;const flip=b.x>a.x;const tr=`translate(${flip?x+w:x},${y}) scale(${(flip?-1:1)*w/g.w},${height/g.h})`;overlay.append(svgEl('path',{d:g.d,fill:'currentColor','fill-rule':'evenodd',transform:tr}));}
-    rendered++;
+     const aa=anchor(r.start,r),bb=anchor(r.end,r),g=glyphs[r.code];if((!aa&&!bb)||!g){held++;continue;}
+     if((!aa||!bb)&&r.code!=='H013'){held++;continue;}
+     const a=aa||bb,b=bb||aa,ri=rowFor(rows,a),rj=rowFor(rows,b),one=!aa||!bb,wrapped=!one&&ri!==rj;
+     if(wrapped)crossRow++;
+     const desc=((r.position||'')+' '+(r.path||'')).toLowerCase();
+     const side=['H015','H017','H018'].includes(r.code)||(r.code==='H013'&&/above/.test(desc)&&!/below/.test(desc))?'above':'below';
+     const flip=!!(aa&&bb&&b.x>a.x);let x,w,h,angle=0,tag='span';
+     if(one){w=f*.88;h=f*.28;angle=-34;x=a.left-initial.left-f*.22-w/2;tag='source-end';}
+     else if(wrapped){w=f*.42;h=f*.28;x=a.x-initial.left-w/2;tag='wrap-endpoint';}
+     else if(r.code==='H013'){
+       w=f*.88;h=f*.28;const left=flip?a:b,right=flip?b:a,gap=right.left-left.right;
+       const cx=gap>=0?(right.left+left.right)/2:(a.x+b.x)/2;
+       x=cx-initial.left-w/2;angle=/diagonal|down-left|below-left|slanting down/.test(desc)?(flip?34:-34):0;tag='between';
+     }else{
+       x=Math.min(a.x,b.x)-initial.left;w=Math.abs(a.x-b.x);
+       if(r.code==='H015'){h=Math.min(f*.34,Math.max(f*.18,w*.34));w=Math.max(w,f*.25);}
+       else if(r.code==='H017'||r.code==='H018'){h=f*.39;w=Math.max(w,f*.44);if(r.code==='H018')w=Math.min(w,f*.8);}
+       else {h=f*.37;w=Math.max(w,f*.35);}
+     }
+     // Rotated arrow bounds, including vertical rise, are reserved precisely.
+     const rad=angle*Math.PI/180,bw=Math.abs(w*Math.cos(rad))+Math.abs(h*Math.sin(rad)),bh=Math.abs(w*Math.sin(rad))+Math.abs(h*Math.cos(rad));
+     if(angle){let cx=x+w/2;cx=Math.max(bw/2,Math.min(initial.width-bw/2,cx));x=cx-w/2;}
+     else{x=Math.max(0,Math.min(initial.width-w,x));}
+     const cx=x+w/2,l=cx-bw/2,rr=cx+bw/2;
+     placements.push({r,g,ri,side,flip,x,w,h,angle,bh,l,rr,tag,lane:0});
    }
-   root.dataset.renderedRelations=rendered;root.dataset.heldRelations=held;root.dataset.crossRow=crossRow;
+   // Shorter relations are kept nearest to their strokes; spans that overlap
+   // use the next free lane, instead of covering each other's labels/arrows.
+   placements.sort((a,b)=>a.ri-b.ri||a.side.localeCompare(b.side)||(a.rr-a.l)-(b.rr-b.l)||a.l-b.l);
+   for(const p of placements){const ls=rows[p.ri].lanes[p.side];let i=0;
+     while(ls[i]?.items.some(q=>p.l<q.rr+f*.075&&p.rr>q.l-f*.075))i++;
+     if(!ls[i])ls[i]={items:[],height:0};ls[i].items.push(p);ls[i].height=Math.max(ls[i].height,p.bh);p.lane=i;
+   }
+   const edge=f*.12,separation=f*.10;
+   const extent=ls=>ls.length?edge+ls.reduce((n,l)=>n+l.height,0)+separation*(ls.length-1):0;
+   for(const row of rows){const top=Math.max(0,extent(row.lanes.above)-(row.inkTop-row.top)+f*.10),bottom=Math.max(0,extent(row.lanes.below)-(row.bottom-row.inkBottom)+f*.10);for(const el of row.members){el.style.marginBlockStart=top+'px';el.style.marginBlockEnd=bottom+'px';}}
+   const newRows=rowLayout(f),box=root.getBoundingClientRect();
+   overlay.setAttribute('viewBox',`0 0 ${box.width} ${box.height}`);overlay.replaceChildren();
+   let rendered=0;
+   for(const p of placements){
+     const old=rows[p.ri],nr=newRows[p.ri]||old,ls=old.lanes[p.side];
+     const offset=edge+ls.slice(0,p.lane).reduce((n,l)=>n+l.height+separation,0);
+     const center=p.side==='above'?nr.inkTop-box.top-offset-p.bh/2:nr.inkBottom-box.top+offset+p.bh/2;
+     const {r,g,x,w,h,angle,flip}=p;
+     let tr;if(angle){tr=`translate(${x+w/2},${center}) rotate(${angle}) translate(${flip?w/2:-w/2},${-h/2}) scale(${(flip?-1:1)*w/g.w},${h/g.h})`;}
+     else {const mirror=flip&&(r.code==='H013'||r.code==='H014')&&p.tag==='span'||flip&&p.tag==='between';tr=`translate(${mirror?x+w:x},${center-h/2}) scale(${(mirror?-1:1)*w/g.w},${h/g.h})`;}
+     const attrs={d:g.d,fill:'currentColor','fill-rule':'evenodd',transform:tr,'data-relation-key':r.key,'data-relation-code':r.code,'data-lane':p.lane,'data-lane-side':p.side,'data-row':p.ri};
+     if(p.tag==='between'||p.tag==='source-end')attrs['data-arrow']=p.tag;if(p.tag==='wrap-endpoint')attrs['data-wrap-endpoint']=adKey(r.end,r)||'';
+     overlay.append(svgEl('path',attrs));rendered++;
+   }
+   root.dataset.renderedRelations=rendered;root.dataset.heldRelations=held;root.dataset.crossRow=crossRow;root.dataset.laneRows=rows.length;
   });
  }
  const ro=new ResizeObserver(draw);ro.observe(root);ro.observe(flow);document.fonts.ready.then(draw);draw();

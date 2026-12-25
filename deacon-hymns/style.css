@@ -54,3 +54,7 @@ body.embedded .toolbar button{min-width:0;flex:1 1 0;white-space:nowrap;text-ali
 .hz-group{padding-inline:.13em}
 .hz-group + .hz-group{margin-inline-start:.12em}
 .flow-linked .hz-group + .hz-group{margin-inline-start:.12em}
+
+/* Relation lanes reserve only the room actually needed above/below each row. */
+.hz-relations{z-index:1;pointer-events:none}
+.flow-linked{align-self:center}
