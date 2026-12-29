@@ -22,12 +22,13 @@ function notifyIntegratedReader(){
  if(!integrated||screen!=='hymn')return;
  const b=document.querySelectorAll('#toolbar button');if(b.length<5)return;
  const state={id:cur.id,mode,plain:!b[0].disabled,marked:!b[1].disabled,translation:!b[2].disabled,token:new URLSearchParams(location.search).get('readerToken')||''};
- requestAnimationFrame(()=>{requestAnimationFrame(()=>{
-  document.documentElement.setAttribute('data-hos-ready','1');
-  const text=JSON.stringify(state);
-  if(window.HosReader&&typeof window.HosReader.postMessage==='function')window.HosReader.postMessage(text);
-  if(parent!==window)parent.postMessage('hos-hazzat-state:'+text,location.origin);
- })});
+ // Readiness is a property of completed DOM construction, not of an
+ // animation frame. A hidden/initializing WKWebView may suspend rAF.
+ window.hosReaderState=state;
+ document.documentElement.setAttribute('data-hos-ready','1');
+ const text=JSON.stringify(state);
+ try {if(window.HosReader&&typeof window.HosReader.postMessage==='function')window.HosReader.postMessage(text)} catch (_) {}
+ if(parent!==window)parent.postMessage('hos-hazzat-state:'+text,location.origin);
 }
 window.hosReaderAction=function(action){
  if(!integrated||screen!=='hymn')return false;
