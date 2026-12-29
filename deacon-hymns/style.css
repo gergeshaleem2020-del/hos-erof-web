@@ -58,3 +58,41 @@ body.embedded .toolbar button{min-width:0;flex:1 1 0;white-space:nowrap;text-ali
 /* Relation lanes reserve only the room actually needed above/below each row. */
 .hz-relations{z-index:1;pointer-events:none}
 .flow-linked{align-self:center}
+
+/* Review-only: keep the final printed word and its terminal punctuation together without altering source text. */
+.source-punctuation-tail{white-space:nowrap}
+.atomic-review-text{margin:0 0 .45em;line-height:1.75;text-align:right;user-select:text;}
+.atomic-review-annotated{display:flex;direction:rtl;flex-wrap:wrap;column-gap:.22em;row-gap:.30em;align-items:flex-end;max-width:100%;user-select:text}
+.atomic-review-word{display:inline-block;line-height:1.75;white-space:nowrap}
+.atomic-review-annotated .source-trace-atomic{display:inline-flex;flex:0 0 auto;max-width:100%;height:auto;line-height:0;vertical-align:middle;align-self:flex-end}
+.atomic-review-annotated .source-trace-atomic svg{display:block;width:100%;height:100%;flex-shrink:0}
+.source-variant-switch{margin:6px 0;padding:8px 12px;font-family:Naskh,serif;display:block}
+
+.source-rise-review p[data-source-row]{overflow-wrap:anywhere;word-break:normal;text-align:right;max-width:100%}
+.source-rise-host{display:flex;justify-content:flex-start;direction:rtl;align-items:center;margin:.24em 0 0;line-height:0}
+.source-rise-host .source-trace-atomic{display:inline-flex;line-height:0;max-width:100%;vertical-align:middle}
+.source-rise-host svg{display:block;width:100%;height:100%}
+body.embedded main{width:100%;max-width:100%;min-width:0}
+
+.atomic-occurrence-review[data-occurrence='B08-145-01'] .atomic-review-rubric,.atomic-occurrence-review[data-occurrence='B08-31-01'] .atomic-review-rubric{text-align:center;font-size:1.1em;margin:1em 0;font-weight:700}
+
+.atomic-occurrence-review[data-occurrence='B08-32-01'] .atomic-review-rubric,.atomic-occurrence-review[data-occurrence='B08-34-01'] .atomic-review-rubric,.atomic-occurrence-review[data-occurrence='B08-147-02'] .atomic-review-rubric{color:var(--gold);text-align:center;font-weight:700;margin:.3em 0 .7em;line-height:1.7}
+
+.atomic-review-annotated .source-text-atomic{display:inline-flex;flex:0 0 auto;max-width:100%;height:auto;line-height:0;vertical-align:middle;align-self:flex-end}.source-text-atomic svg{display:block;width:100%;height:100%;flex-shrink:0}.source-arabic-box{border:1px solid currentColor;border-radius:12px;padding:.5em .75em;margin:.5em 0}.source-arabic-box p{margin:0 0 .4em;overflow-wrap:anywhere}
+
+.source-physical-compound{position:relative;display:inline-flex;flex:0 0 auto;min-width:0;max-width:100%;height:auto;align-self:flex-end;line-height:0;overflow:visible}.source-physical-compound>.source-text-atomic,.source-physical-compound>.source-trace-atomic{position:absolute;display:block;align-self:auto;margin:0;padding:0;max-width:none;line-height:0;overflow:visible}
+
+@media (min-width:800px){.atomic-occurrence-review[data-occurrence="B08-052-054-COMBINED-PHYSICAL"] .p5254-wide-spread{justify-content:center}}
+@media (max-width:799px){.atomic-occurrence-review[data-occurrence="B08-052-054-COMBINED-PHYSICAL"] .p5254-wide-spread>.source-trace-atomic{margin-inline-start:0!important}}
+
+@media(min-width:800px){.atomic-review-annotated.p163165-wide-centered{justify-content:center}}
+
+@media(min-width:800px){.atomic-review-annotated.p4445-wide-centered{justify-content:center}}
+
+/* Hidden preview only: source-proven verse spans or bounded hard-row layout, no glyph scaling. */
+@media(min-width:920px){.atomic-occurrence-review.source-fallback-centered{max-width:880px;margin-inline:auto}}
+html:has(.atomic-occurrence-review.source-fallback-centered,.source-adaptive-stanza){overflow-anchor:none}
+
+/* B00 verified quatrain flow only; mobile retains the exact prior block layout. */
+.b00-verified-stanza{display:contents}
+@media(min-width:800px){.plain-flow[data-b00-verified-stanzas]>.b00-verified-stanza{display:flex;direction:rtl;flex-wrap:wrap;align-items:center;justify-content:center;column-gap:.8em;row-gap:.25em;margin-bottom:1.0em}.plain-flow[data-b00-verified-stanzas]>.b00-verified-stanza>p{flex:0 1 auto;max-width:100%;margin:0;text-align:center;white-space:normal;overflow-wrap:normal}}

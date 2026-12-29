@@ -1,0 +1,166 @@
+{
+ "assignment_seq": 3648,
+ "renderer": "b00-unified-reader-v1.3.6",
+ "baseline_rule": "PIL text anchor xy is left/ascender-top; baseline_y = xy[1] + ascent_px(font,size). Flutter TextPainter: place with baseline offset = ascent_px at the same font size.",
+ "fonts": {
+  "NotoNaskhArabic-Regular.ttf": {
+   "sha256": "8c67eaa2f0086872628fc3f7f760386f83c8be5c5e9a1ba3a38891237b2ac7cb",
+   "bytes": 175792,
+   "units_per_em": 1000,
+   "hhea_ascender": 1069,
+   "hhea_descender": -634,
+   "hhea_line_gap": 0,
+   "os2_typo_ascender": 1069,
+   "os2_typo_descender": -634,
+   "os2_typo_line_gap": 0,
+   "os2_win_ascent": 1069,
+   "os2_win_descent": 634,
+   "sizes_used_in_layout": [
+    8,
+    10,
+    15,
+    17,
+    18,
+    19,
+    22,
+    32,
+    38
+   ],
+   "pil_metrics_by_size": {
+    "8": {
+     "ascent_px": 9,
+     "descent_px": 6,
+     "line_height_px": 15
+    },
+    "10": {
+     "ascent_px": 11,
+     "descent_px": 7,
+     "line_height_px": 18
+    },
+    "15": {
+     "ascent_px": 17,
+     "descent_px": 10,
+     "line_height_px": 27
+    },
+    "17": {
+     "ascent_px": 19,
+     "descent_px": 11,
+     "line_height_px": 30
+    },
+    "18": {
+     "ascent_px": 20,
+     "descent_px": 12,
+     "line_height_px": 32
+    },
+    "19": {
+     "ascent_px": 21,
+     "descent_px": 13,
+     "line_height_px": 34
+    },
+    "22": {
+     "ascent_px": 24,
+     "descent_px": 14,
+     "line_height_px": 38
+    },
+    "32": {
+     "ascent_px": 35,
+     "descent_px": 21,
+     "line_height_px": 56
+    },
+    "38": {
+     "ascent_px": 41,
+     "descent_px": 25,
+     "line_height_px": 66
+    }
+   }
+  },
+  "DejaVuSans.ttf": {
+   "sha256": "ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280",
+   "bytes": 759720,
+   "units_per_em": 2048,
+   "hhea_ascender": 1901,
+   "hhea_descender": -483,
+   "hhea_line_gap": 0,
+   "os2_typo_ascender": 1556,
+   "os2_typo_descender": -492,
+   "os2_typo_line_gap": 410,
+   "os2_win_ascent": 1901,
+   "os2_win_descent": 483,
+   "sizes_used_in_layout": [
+    12,
+    17,
+    19,
+    20,
+    22,
+    32,
+    38
+   ],
+   "pil_metrics_by_size": {
+    "12": {
+     "ascent_px": 12,
+     "descent_px": 3,
+     "line_height_px": 15
+    },
+    "17": {
+     "ascent_px": 16,
+     "descent_px": 5,
+     "line_height_px": 21
+    },
+    "19": {
+     "ascent_px": 18,
+     "descent_px": 5,
+     "line_height_px": 23
+    },
+    "20": {
+     "ascent_px": 19,
+     "descent_px": 5,
+     "line_height_px": 24
+    },
+    "22": {
+     "ascent_px": 21,
+     "descent_px": 6,
+     "line_height_px": 27
+    },
+    "32": {
+     "ascent_px": 30,
+     "descent_px": 8,
+     "line_height_px": 38
+    },
+    "38": {
+     "ascent_px": 36,
+     "descent_px": 9,
+     "line_height_px": 45
+    }
+   }
+  },
+  "NotoSansCoptic-Regular.ttf": {
+   "sha256": "9681bb92c70f4ff74a6a004a139719b6778dfabfcad17cec978a9601d9c69d29",
+   "bytes": 45048,
+   "units_per_em": 1000,
+   "hhea_ascender": 1069,
+   "hhea_descender": -293,
+   "hhea_line_gap": 0,
+   "os2_typo_ascender": 1069,
+   "os2_typo_descender": -293,
+   "os2_typo_line_gap": 0,
+   "os2_win_ascent": 1069,
+   "os2_win_descent": 293,
+   "sizes_used_in_layout": [
+    19,
+    32
+   ],
+   "pil_metrics_by_size": {
+    "19": {
+     "ascent_px": 21,
+     "descent_px": 6,
+     "line_height_px": 27
+    },
+    "32": {
+     "ascent_px": 35,
+     "descent_px": 10,
+     "line_height_px": 45
+    }
+   }
+  }
+ }
+}
