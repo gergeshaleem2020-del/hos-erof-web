@@ -99,3 +99,12 @@ html:has(.atomic-occurrence-review.source-fallback-centered,.source-adaptive-sta
 
 /* Owner-requested clean hymn reader: hide editorial notes only; preserve printed liturgical text, glyphs and controls. */
 body[data-screen="hymn"] :is(.source-review-warning,[data-test-index-candidate-warning],[data-b01-arabic-ordinary-hold],[data-b01-symbolic-source-counts],[data-b02-symbolic-source-counts],[data-b03-symbolic-source-counts],[data-arabic-candidate-warning],[data-partial-warning],[data-b02-plain-trailing-note],[data-b02-box-standalone-note],[data-b01-w32-standalone-note],[data-source-column-note],[data-b00-ordinary-fragment-hold],[data-b03-raw-unknown-hold]){display:none!important;}
+
+/* In-app mode is content-only from the first paint; all toolbar controls are Flutter widgets. */
+html[data-hos-integrated] body.embedded main{padding:0 20px 32px;background:transparent}
+html[data-hos-integrated] body.embedded #toolbar{display:none!important}
+html[data-hos-integrated] body.embedded .hazzat-flow,
+html[data-hos-integrated] body.embedded .plain-flow{padding-top:0}
+
+html[data-hos-integrated],html[data-hos-integrated] body{scrollbar-width:none}
+html[data-hos-integrated]::-webkit-scrollbar,html[data-hos-integrated] body::-webkit-scrollbar{display:none}

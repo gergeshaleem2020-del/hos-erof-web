@@ -17,6 +17,30 @@ const b10BookName='ألحان البصخة المقدسة (مكتوبة باله
 const allFlows={...flowData.hymns,...b10Flow.hymns,...unifiedFlow.hymns};
 const markedEntries=entries.filter(e=>e.variants.marked);
 const embedded=new URLSearchParams(location.search).get('embed')==='1';
+const integrated=embedded&&new URLSearchParams(location.search).get('integrated')==='1';
+function notifyIntegratedReader(){
+ if(!integrated||screen!=='hymn')return;
+ const b=document.querySelectorAll('#toolbar button');if(b.length<5)return;
+ const state={id:cur.id,mode,plain:!b[0].disabled,marked:!b[1].disabled,translation:!b[2].disabled,token:new URLSearchParams(location.search).get('readerToken')||''};
+ requestAnimationFrame(()=>{requestAnimationFrame(()=>{
+  document.documentElement.setAttribute('data-hos-ready','1');
+  const text=JSON.stringify(state);
+  if(window.HosReader&&typeof window.HosReader.postMessage==='function')window.HosReader.postMessage(text);
+  if(parent!==window)parent.postMessage('hos-hazzat-state:'+text,location.origin);
+ })});
+}
+window.hosReaderAction=function(action){
+ if(!integrated||screen!=='hymn')return false;
+ const i=({plain:0,marked:1,translation:2,smaller:3,larger:4})[action];
+ if(!Number.isInteger(i))return false;
+ const b=document.querySelectorAll('#toolbar button')[i];
+ if(!b||b.disabled)return false;b.click();return true;
+};
+window.addEventListener('message',e=>{
+ if(!integrated||e.origin!==location.origin||e.source!==parent||typeof e.data!=='string'||!e.data.startsWith('hos-hazzat-action:'))return;
+ window.hosReaderAction(e.data.slice('hos-hazzat-action:'.length));
+});
+
 if(embedded){document.body.classList.add('embedded');if(new URLSearchParams(location.search).get('theme')==='light')document.body.classList.add('light-embed');}
 // Flutter's RTL platform-view slot can displace an iframe on wide layouts.
 // Center just this same-origin frame in its already constrained application column.
@@ -130,7 +154,7 @@ function render(){document.body.dataset.screen=screen;document.body.dataset.hymn
  }
  else if(mode==='marked'&&cur.variants.marked&&allFlows[cur.id]){const b03RawU={'b03-record-071-0265':4,'b03-record-073-0266':2,'b03-record-090-0272':6,'b03-record-284-0340':4}[cur.id];if(cur.bookId==='B03'&&cur.visible===false&&b03RawU&&!allFlows[cur.id].b10PrintedRows?.some(r=>['87e66edaaaa9a3545ce3cf83adcb7a540d3043ec332af5abbef01935c02bc0cd','4e77cd49f1b206b29ed94286492ad52a569bd5e7cf24a7f02fddff139f1b7986'].includes(r.sourcePDFSHA))&&allFlows[cur.id].items.reduce((n,t)=>n+(t.ids||[]).filter(x=>x==='U').length,0)===b03RawU){const w=document.createElement('p');w.className='source-review-warning';w.dataset.b03RawUnknownHold='true';w.textContent='معاينة الصفحة الأصلية: '+b03RawU+' علامة غير محسومة في المصدر؛ لم تُنشأ لها أشكال بديلة.';content.append(w);}if(cur.id==='b01-record-090-0167'&&cur.visible===false){const w=document.createElement('p');w.className='source-review-warning';w.dataset.b01P90MixedScopeHold='true';w.textContent='معاينة صفحة 90 فقط؛ تضم نهاية لحن ميه غالو ونصًا منفصلًا أسفلها. فصل النص والقراءة والربط الدلالي قيد المراجعة.';content.append(w)}mountFlow(content,allFlows[cur.id],flowData.glyphs);}
  else plainContent(content,cur,mode==='translation');
- const navigation=entries.filter(e=>e.season===cur.season).map(e=>e.sourcePreferredVariantId&&!(e.id==='el-a-002373'&&e.sourcePreviewVariantId==='b08-source-134-atomic'&&e.sourcePreferredVariantId===e.sourcePreviewVariantId)?allEntries.find(v=>v.id===e.sourcePreferredVariantId)||e:e);const pos=navigation.findIndex(e=>e.id===cur.id||e.olderVariantId===cur.id),nav=document.createElement('div');nav.className='paging';const prev=btn('السابق',()=>route('hymn',navigation[pos-1],cur.variants.marked?'marked':'plain'));prev.disabled=pos===0;const next=btn('التالي',()=>route('hymn',navigation[pos+1],cur.variants.marked?'marked':'plain'));next.disabled=pos===navigation.length-1;nav.append(prev,next);if(!embedded&&pos>=0&&navigation.length>1)main.append(nav);return}
+ const navigation=entries.filter(e=>e.season===cur.season).map(e=>e.sourcePreferredVariantId&&!(e.id==='el-a-002373'&&e.sourcePreviewVariantId==='b08-source-134-atomic'&&e.sourcePreferredVariantId===e.sourcePreviewVariantId)?allEntries.find(v=>v.id===e.sourcePreferredVariantId)||e:e);const pos=navigation.findIndex(e=>e.id===cur.id||e.olderVariantId===cur.id),nav=document.createElement('div');nav.className='paging';const prev=btn('السابق',()=>route('hymn',navigation[pos-1],cur.variants.marked?'marked':'plain'));prev.disabled=pos===0;const next=btn('التالي',()=>route('hymn',navigation[pos+1],cur.variants.marked?'marked':'plain'));next.disabled=pos===navigation.length-1;nav.append(prev,next);if(!embedded&&pos>=0&&navigation.length>1)main.append(nav);notifyIntegratedReader();return}
  if(screen==='book10'){
  main.innerHTML=heading('كتب خدمة الشماس',b10BookName)+'<div id="toolbar" class="toolbar"></div><div class="paging" id="paging"></div><div id="content"></div>';
  sizeControls($('#toolbar'));const p=$('#paging'),o=document.createElement('output'),prev=btn('السابقة',()=>route('book10',null,'marked',pg-1)),next=btn('التالية',()=>route('book10',null,'marked',pg+1));prev.disabled=pg===1;next.disabled=pg===93;o.textContent=pg+' / 93';p.append(prev,o,next);if(embedded)p.append(btn('الفهرس',()=>ix.click()));
