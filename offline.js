@@ -1,5 +1,21 @@
 (() => {
-  if (window.top !== window.self || !('serviceWorker' in navigator)) return;
+  if (window.top !== window.self || !('serviceWorker' in navigator)) {
+    // Google Sites embeds cannot register the offline service worker.
+    // Fetch the official version probe and refresh the embedded app itself.
+    window.hosCheckContent=async()=>{
+      const release=new URL('updates/web-release.json',document.baseURI);
+      release.searchParams.set('check',Date.now().toString());
+      const response=await fetch(release,{cache:'no-store'});
+      if(!response.ok)throw Error('release unavailable');
+      const data=await response.json();
+      if(!/^[0-9a-f]{24}$/.test(data.version))throw Error('invalid release');
+      if(data.version===window.__hosWebVersion)return 'الداتا محدثة';
+      const next=new URL(location.href);next.searchParams.set('hosrev',data.version);
+      setTimeout(()=>location.replace(next.href),600);
+      return 'جاري فتح النسخة المحدثة';
+    };
+    return;
+  }
   const b=document.createElement('button'); b.id='offline-status'; b.textContent='حفظ للأوفلاين'; b.type='button';
   b.title='تنزيل الصلوات والقراءات للعمل بدون الإنترنت'; document.body.appendChild(b);
   let reg=null, pending=null, switchRequested=false;
@@ -39,6 +55,15 @@
     if(!pending)current.active?.postMessage({type:'CHECK'});
     r.update().catch(()=>{});return current;
   }).catch(()=>{b.textContent='الأوفلاين غير متاح';b.disabled=true;});
+  window.hosCheckContent=async()=>{
+    const r=await ready;
+    if(!r)throw Error('worker unavailable');
+    await r.update();
+    showWaiting();
+    if(pending)return 'تحديث جاهز. افتحه من زر التحديث بعد إنهاء القراءة';
+    if(r.installing)return 'جاري تجهيز التحديث. سيظهر زر التحديث عند اكتماله';
+    return 'لم يتم العثور على تحديث جديد';
+  };
   b.addEventListener('click',async()=>{
     showWaiting();
     if(pending){switchRequested=true;b.disabled=true;pending.postMessage({type:'ACTIVATE'});return;}
