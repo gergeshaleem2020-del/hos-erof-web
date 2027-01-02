@@ -1,0 +1,102 @@
+{
+  "الرئيسية": [
+    "home/agpeya.png",
+    "home/anthony.png",
+    "home/bible.png",
+    "home/candle.png",
+    "home/confession.png",
+    "home/dawn.png",
+    "home/kholagy.png",
+    "home/psalms.png",
+    "home/tasks.png"
+  ],
+  "خدمة الشماس": [
+    "deacon/altar.png",
+    "deacon/censer.png",
+    "deacon/hymns.png",
+    "deacon/midnight.png",
+    "deacon/morning.png",
+    "deacon/vespers.png"
+  ],
+  "قراءات اليوم": [
+    "readings/calendar.png",
+    "readings/epistles.png",
+    "readings/katamaros.png",
+    "readings/morning.png",
+    "readings/psalm_gospel.png",
+    "readings/synaxarium.png",
+    "readings/vespers.png"
+  ],
+  "المكتبة": [
+    "library/items/agpeya.png",
+    "library/items/bible.png",
+    "library/items/calendar.png",
+    "library/items/communion.png",
+    "library/items/confession.png",
+    "library/items/coptic_year.png",
+    "library/items/daily_prayers.png",
+    "library/items/dictionary.png",
+    "library/items/fathers.png",
+    "library/items/favorites.png",
+    "library/items/games.png",
+    "library/items/glorification.png",
+    "library/items/grammar.png",
+    "library/items/hazzat.png",
+    "library/items/heroes.png",
+    "library/items/highlights.png",
+    "library/items/history.png",
+    "library/items/holy_week.png",
+    "library/items/hymns.png",
+    "library/items/journal.png",
+    "library/items/katamaros.png",
+    "library/items/kholagy.png",
+    "library/items/other_prayers.png",
+    "library/items/psalmody.png",
+    "library/items/psalms.png",
+    "library/items/reading.png",
+    "library/items/recordings.png",
+    "library/items/repeated_prayers.png",
+    "library/items/rites.png",
+    "library/items/special_prayers.png",
+    "library/items/synaxarium.png",
+    "library/items/tasks.png"
+  ],
+  "أقسام المكتبة": [
+    "library/sections/coptic.png",
+    "library/sections/liturgy.png",
+    "library/sections/personal.png",
+    "library/sections/praise.png",
+    "library/sections/saints.png",
+    "library/sections/scripture.png",
+    "library/sections/seasons.png",
+    "library/sections/spiritual.png"
+  ],
+  "الأزرار": [
+    "controls/calendar.png",
+    "controls/copy.png",
+    "controls/cross.png",
+    "controls/edit.png",
+    "controls/heart.png",
+    "controls/history.png",
+    "controls/left.png",
+    "controls/moon.png",
+    "controls/quote.png",
+    "controls/search.png",
+    "controls/sun.png",
+    "controls/tasks.png"
+  ],
+  "التنقل النشط": [
+    "nav/active/daily.png",
+    "nav/active/deacon.png",
+    "nav/active/home.png",
+    "nav/active/library.png",
+    "nav/active/settings.png"
+  ],
+  "التنقل العادي": [
+    "nav/idle/daily.png",
+    "nav/idle/deacon.png",
+    "nav/idle/home.png",
+    "nav/idle/library.png",
+    "nav/idle/settings.png"
+  ]
+}
